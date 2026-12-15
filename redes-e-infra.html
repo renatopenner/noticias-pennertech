@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<title>Redes, Infraestrutura, Servidores & Dev — Penner Tech Notícias</title>
+<meta name="description" content="Wi-Fi 7, Backup 3-2-1, Homelab com Proxmox/Docker, PostgreSQL e acesso remoto seguro para equipes de TI."/>
+<link rel="canonical" href="https://noticias.pennertech.com.br/redes-e-infra.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Redes, Infraestrutura, Servidores & Dev — Penner Tech Notícias"/>
+<meta property="og:description" content="Wi-Fi 7, Backup 3-2-1, Homelab com Proxmox/Docker, PostgreSQL e acesso remoto seguro para equipes de TI."/>
+<meta property="og:url" content="https://noticias.pennertech.com.br/redes-e-infra.html"/>
+<meta property="og:image" content="https://noticias.pennertech.com.br/img/og-image.png"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#dde2f7",
+            "background": "#0d1322",
+            "secondary-fixed-dim": "#f8bb71",
+            "on-error": "#690005",
+            "surface-container": "#191f2f",
+            "surface-tint": "#7bd0ff",
+            "surface-container-low": "#151b2b",
+            "on-secondary-fixed": "#2b1700",
+            "surface-variant": "#2f3445",
+            "primary": "#8ed5ff",
+            "primary-container": "#38bdf8",
+            "tertiary-fixed": "#ffddb8",
+            "error-container": "#93000a",
+            "surface-dim": "#0d1322",
+            "on-primary-fixed": "#001e2c",
+            "surface-container-highest": "#2f3445",
+            "on-tertiary-fixed": "#2a1700",
+            "error": "#ffb4ab",
+            "on-secondary": "#472a00",
+            "surface-container-lowest": "#080e1d",
+            "primary-fixed-dim": "#7bd0ff",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#004c69",
+            "outline": "#87929a",
+            "on-surface-variant": "#bdc8d1",
+            "secondary-fixed": "#ffddb8",
+            "secondary": "#f8bb71",
+            "surface-container-high": "#242a3a",
+            "tertiary-container": "#f1a02b",
+            "on-secondary-container": "#ecb067",
+            "tertiary-fixed-dim": "#ffb960",
+            "on-surface": "#dde2f7",
+            "surface": "#0d1322",
+            "on-primary": "#00354a",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-bright": "#333949",
+            "outline-variant": "#3e484f",
+            "secondary-container": "#6c4200",
+            "on-primary-container": "#004965",
+            "tertiary": "#ffc176",
+            "on-tertiary-container": "#613b00",
+            "on-tertiary": "#472a00",
+            "inverse-primary": "#00668a",
+            "on-secondary-fixed-variant": "#653e00",
+            "inverse-on-surface": "#2a3040",
+            "primary-fixed": "#c4e7ff",
+            "on-background": "#dde2f7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin-desktop": "2rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "gutter-lg": "1.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-xl-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.025em", "fontWeight": "800" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<script>
+(function(){var ID='G-T3M72SC18N',c=false;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};function load(){if(c)return;c=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);gtag('js',new Date());gtag('consent','update',{analytics_storage:'granted'});gtag('config',ID,{anonymize_ip:true});}window.__ga4Carrega=load;try{if(localStorage.getItem('consent')==='ok')load();}catch(e){}})();
+</script>
+<script>
+(function(){var EPS=['https://baixa.duckdns.org:8095/monitor/api/web-analytics/hit','https://pennerflix.duckdns.org:8095/monitor/api/web-analytics/hit','https://pennerserver2.tail69feb4.ts.net/monitor/api/web-analytics/hit'];function hit(t){var b=JSON.stringify({site:'noticias',type:t||'pageview',path:location.pathname||'/',ref:document.referrer||'',target:'',label:''});for(var i=0;i<EPS.length;i++){try{if(navigator.sendBeacon){navigator.sendBeacon(EPS[i],b);return;}fetch(EPS[i],{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:b,keepalive:true});return;}catch(e){}}}if(document.readyState==='complete')hit('pageview');else window.addEventListener('load',function(){hit('pageview');});})();
+</script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<header class="sticky top-0 z-50 w-full bg-surface-container/95 backdrop-blur-md border-b border-outline-variant">
+  <div class="w-full max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-6">
+      <a class="flex items-center gap-2.5 shrink-0 group" href="/">
+        <img src="/img/icon-256.png" alt="Penner Tech Notícias" class="w-8 h-8 rounded-lg"/>
+        <span class="font-headline-md text-headline-md text-on-surface tracking-tight">Penner Tech <span class="text-primary">Notícias</span></span>
+      </a>
+      <nav aria-label="Ecossistema Penner Tech" class="hidden xl:flex items-center gap-5">
+        <a class="font-label-lg text-label-lg text-primary border-b-2 border-primary pb-1 font-bold transition-colors" href="/">Capa</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/ia-e-modelos.html">IA</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/ciberseguranca.html">Segurança</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/hardware-e-chips.html">Hardware</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/redes-e-infra.html">Redes &amp; Infra</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/videos-penner-tech.html">Vídeos</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="https://blog.pennertech.com.br/" target="_blank" rel="noopener">Blog Tech ↗</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja ↗</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="https://baixa.pennertech.com.br/" target="_blank" rel="noopener">Baixa Certa ↗</a>
+      </nav>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="relative hidden md:flex items-center">
+        <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px] pointer-events-none">search</span>
+        <input id="news-search" class="w-44 lg:w-56 pl-9 pr-3 py-1.5 rounded-lg bg-background border border-outline-variant text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" placeholder="Buscar notícias..." type="search"/>
+      </div>
+      <a href="https://www.youtube.com/@renatopenner?sub_confirmation=1" target="_blank" rel="noopener" class="hidden sm:inline-flex px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-bold hover:opacity-90 transition-all">
+        YouTube
+      </a>
+      <button aria-label="Abrir menu" id="mobile-menu-btn" class="xl:hidden p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high" type="button">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </div>
+  <div class="hidden xl:hidden bg-surface-container-low/95 backdrop-blur-md px-4 pb-5 pt-2 border-t border-outline-variant" id="mobile-menu">
+    <nav class="flex flex-col gap-2.5">
+      <a class="text-primary font-label-lg py-1" href="/">Capa Notícias</a>
+      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="/ia-e-modelos.html">Editoria: IA &amp; Modelos</a>
+      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="/ciberseguranca.html">Editoria: Cibersegurança</a>
+      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="/hardware-e-chips.html">Editoria: Hardware &amp; Chips</a>
+      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="/redes-e-infra.html">Editoria: Redes, Infra &amp; Dev</a>
+      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="/videos-penner-tech.html">Penner Tech Play (Vídeos)</a>
+      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://blog.pennertech.com.br/" target="_blank" rel="noopener">Blog Tech &amp; IA ↗</a>
+      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja Penner Tech ↗</a>
+      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://baixa.pennertech.com.br/" target="_blank" rel="noopener">Baixa Certa ↗</a>
+      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://viagens.pennertech.com.br/" target="_blank" rel="noopener">Viagens ↗</a>
+      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://baixatube.pennertech.com.br/" target="_blank" rel="noopener">BaixaTube ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="max-w-7xl mx-auto px-4 md:px-8 py-8 flex-1 w-full space-y-8">
+  <div class="space-y-2 border-b border-outline-variant pb-6">
+    <a href="/" class="text-body-sm text-primary hover:underline">← Voltar para a Capa</a>
+    <h1 class="font-headline-xl-mobile md:font-headline-lg text-on-surface">Redes, Infraestrutura, Servidores & Dev</h1>
+    <p class="font-body-lg text-on-surface-variant max-w-3xl">Wi-Fi 7, Backup 3-2-1, Homelab com Proxmox/Docker, PostgreSQL e acesso remoto seguro para equipes de TI.</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Redes & Infra" data-title="wi-fi 7 no brasil: o que muda na prática, roteadores homologados e como eliminar travamentos entenda como funciona o wi-fi 7 (mlo), quando vale trocar de roteador e como resolver quedas de internet, bufferbloat e cgnat em casa ou na empresa.">
+          <a href="/wifi-7-brasil-anatel-roteadores-como-melhorar-sinal.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
+            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmwmvTn8CWTI0wAoxGjYlpZUCpcAkLj7Q6yV5a-nCWh-dpjYpvQ_xTGlaMWn_9kIEQIpClfv3fce1BT3kCixAE-xB6hMfgr5KOdXYURcpbWYXHeOgqoeFguiveNfRLnxRyxP0RGEUCURXAFhZ77hCIZ6NkV1WpYu2LjhDLmuj8ZBhBdyeDGrawDwHivdwsD-lOKBE69jmlx9DUB0kvJq3gIxRmF7c6e-vwCFQYlPzWNr5-meuZA-m-J_vMQAFC3Pw" alt="Wi-Fi 7 no Brasil: O Que Muda na Prática, Roteadores Homologados e Como Eliminar Travamentos" loading="lazy"/>
+            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">REDES & INFRA</span>
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                <a href="/wifi-7-brasil-anatel-roteadores-como-melhorar-sinal.html">Wi-Fi 7 no Brasil: O Que Muda na Prática, Roteadores Homologados e Como Eliminar Travamentos</a>
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Entenda como funciona o Wi-Fi 7 (MLO), quando vale trocar de roteador e como resolver quedas de internet, bufferbloat e CGNAT em casa ou na empresa.</p>
+            </div>
+            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
+              <span>15 dez 2026 · Redes</span>
+              <span>5 min de leitura</span>
+            </div>
+          </div>
+        </article>
+        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Redes & Infra" data-title="backup 3-2-1 na prática: como proteger arquivos de empresas e fotos contra ransomware aprenda a montar uma rotina de backup 3-2-1 real combinando ssds locais, nas/nuvem privada e cópia offline imutável.">
+          <a href="/guia-backup-3-2-1-nas-nuvem-privada-empresas.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
+            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd2-2Ge-DAjDUw735zcmkUH8847Y4Ho-0KNS7CTIAJeTUK5a49tSS4Xxx4-4ozWtuwjjvlxteDjeANF0lMLxHFuILBUctLmc2pAjKU3GrIkybrya8nuRRD4eBNqM2TWqFpszLsn-Pjru8Ki9I8G59EXKlA2chrfdSVFDn5VKHqy4RGwH3n9g5XizkQ8vdDeIic6afdQSFz2EDG0PZ1uuqzYfah74KyK0VQlTZv8DytkJZyxek3pS_6OUctByudc6I" alt="Backup 3-2-1 na Prática: Como Proteger Arquivos de Empresas e Fotos Contra Ransomware" loading="lazy"/>
+            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-tertiary/30 text-tertiary">REDES & INFRA</span>
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                <a href="/guia-backup-3-2-1-nas-nuvem-privada-empresas.html">Backup 3-2-1 na Prática: Como Proteger Arquivos de Empresas e Fotos Contra Ransomware</a>
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Aprenda a montar uma rotina de backup 3-2-1 real combinando SSDs locais, NAS/nuvem privada e cópia offline imutável.</p>
+            </div>
+            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
+              <span>14 dez 2026 · Infraestrutura</span>
+              <span>5 min de leitura</span>
+            </div>
+          </div>
+        </article>
+        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Redes & Infra" data-title="homelab com proxmox e docker: como transformar um mini pc em servidor profissional por que profissionais de ti e devs estão montando servidores caseiros com proxmox ve e docker para hospedar serviços, backups e monitoramento.">
+          <a href="/homelab-proxmox-docker-servidor-caseiro-ti.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
+            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1wNu9_rRNbaPtUZmESgWAJJ6OtbabnJtbhHxYGZbycDUtoNLYlZq8rpcM1eS4WcMNeyDe8B9eeAbS7DEuWghW9qfhWpydxUstlFSe-tA21ybNVdTo9UT62rReyRyW_n9Xq_ciIywTHXt1-ryfnHtoyP2Zb50GextTZwyFzmFc341FS8MZp7nFp5g2_X-l_zCdciuX_gkZJYrm0VxCQsUyhyCIp3jYTVL2bTO3U4zQt2UAEhV9x2NteyzunSg5MfM" alt="Homelab com Proxmox e Docker: Como Transformar um Mini PC em Servidor Profissional" loading="lazy"/>
+            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">REDES & INFRA</span>
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                <a href="/homelab-proxmox-docker-servidor-caseiro-ti.html">Homelab com Proxmox e Docker: Como Transformar um Mini PC em Servidor Profissional</a>
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Por que profissionais de TI e devs estão montando servidores caseiros com Proxmox VE e Docker para hospedar serviços, backups e monitoramento.</p>
+            </div>
+            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
+              <span>13 dez 2026 · Servidores</span>
+              <span>5 min de leitura</span>
+            </div>
+          </div>
+        </article>
+        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Redes & Infra" data-title="postgresql, apis rápidas e cache: 5 ajustes que multiplicam a performance de sistemas guia prático de engenharia de software sobre indexação no postgresql, jsonb, n+1 queries e cache eficiente para apis em produção.">
+          <a href="/postgresql-performance-apis-boas-praticas-desenvolvimento.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
+            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNTUHEJDBwHIPmZAPDAv9FYEfc9X1S2oaJlYscLQ-NBeXv91LXaGRIWngxKrJidqY1IhT0mKmXEMc_O9ygAHRotS56myE1CR2XvNQ49pBWncEZVgt5_7Pvd9awzklzQktZYZJJl0hz-Qs0VO6qrOLCrQneeAzt6Hx7iwqVqUd3bXU7ettZEanhYcFBme751Nv2GQQ2rVYAFTZv8BhXpcWBnn6Q3IiGevZuglOAcWN1ngJAzVR49EpbKZxDg4Ib2b0" alt="PostgreSQL, APIs Rápidas e Cache: 5 Ajustes Que Multiplicam a Performance de Sistemas" loading="lazy"/>
+            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">REDES & INFRA</span>
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                <a href="/postgresql-performance-apis-boas-praticas-desenvolvimento.html">PostgreSQL, APIs Rápidas e Cache: 5 Ajustes Que Multiplicam a Performance de Sistemas</a>
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Guia prático de engenharia de software sobre indexação no PostgreSQL, JSONB, N+1 queries e cache eficiente para APIs em produção.</p>
+            </div>
+            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
+              <span>11 dez 2026 · Dev & Dados</span>
+              <span>5 min de leitura</span>
+            </div>
+          </div>
+        </article>
+        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Redes & Infra" data-title="acesso remoto seguro em ti: por que empresas estão migrando para soluções próprias e vpn mesh entenda como funciona o acesso remoto com servidor próprio (como rustdesk oss) combinado com vpn wireguard/tailscale e autenticação forte.">
+          <a href="/acesso-remoto-seguro-rustdesk-vpn-empresas-ti.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
+            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa-nxDUmOZTbQQ9MD-rhvmGI27onuqWh6d7EbmRU5B1e9qRus8FPiOY03S2aYFNmFP-M7dSsmLyZaBppyvstsXZbf6RxvbM0m7nM2LJ1_B3QfjHLZ4mXPZglr1zVX8_iv6KoYFcPE301SWkDP7MxLMFWt5ZovzztYq1VigVWTjIeLlQ-5Y98nsjXQNW64GbH_G1lwnV_AD-U8aN1vatKCDV_digybbXTN1fU4ZeIX_hIOO6_-4b-636GXUTCZ3dk4" alt="Acesso Remoto Seguro em TI: Por Que Empresas Estão Migrando Para Soluções Próprias e VPN Mesh" loading="lazy"/>
+            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-tertiary/30 text-tertiary">REDES & INFRA</span>
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                <a href="/acesso-remoto-seguro-rustdesk-vpn-empresas-ti.html">Acesso Remoto Seguro em TI: Por Que Empresas Estão Migrando Para Soluções Próprias e VPN Mesh</a>
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Entenda como funciona o acesso remoto com servidor próprio (como RustDesk OSS) combinado com VPN WireGuard/Tailscale e autenticação forte.</p>
+            </div>
+            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
+              <span>09 dez 2026 · Suporte & Segurança</span>
+              <span>4 min de leitura</span>
+            </div>
+          </div>
+        </article></div>
+</main>
+
+<div id="video-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-surface-container border border-outline-variant rounded-xl max-w-3xl w-full overflow-hidden">
+    <div class="flex items-center justify-between px-5 py-3 border-b border-outline-variant">
+      <h3 id="video-modal-title" class="font-headline-sm text-on-surface"></h3>
+      <button type="button" onclick="closeVideoModal()" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="aspect-video w-full bg-black">
+      <iframe id="video-modal-frame" class="w-full h-full" src="" title="YouTube player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+<footer class="w-full bg-surface-container-lowest mt-14 border-t border-outline-variant/60">
+  <div class="max-w-7xl mx-auto px-4 md:px-8 py-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+    <div class="flex flex-col gap-1.5">
+      <a class="font-headline-sm text-headline-sm text-on-surface font-bold flex items-center gap-2" href="/">
+        <img src="/img/icon-256.png" alt="" class="w-6 h-6 rounded"/>
+        <span>Penner Tech Notícias</span>
+      </a>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Por Renato Penner · Engenheiro da Computação. Cobertura de TI, IA, Cibersegurança e Hardware.</p>
+    </div>
+    <nav aria-label="Ecossistema Penner Tech" class="flex flex-wrap items-center gap-5 text-sm font-medium">
+      <a class="text-primary hover:text-on-surface transition-colors" href="https://blog.pennertech.com.br/" target="_blank" rel="noopener">Blog Tech &amp; IA</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja Penner Tech</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://baixa.pennertech.com.br/" target="_blank" rel="noopener">Baixa Certa</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://viagens.pennertech.com.br/" target="_blank" rel="noopener">Viagens</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://baixatube.pennertech.com.br/" target="_blank" rel="noopener">BaixaTube</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://www.youtube.com/@renatopenner" target="_blank" rel="noopener">YouTube</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://www.instagram.com/pennerrenato/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
+<script>
+const mb = document.getElementById('mobile-menu-btn'), mm = document.getElementById('mobile-menu');
+if (mb && mm) mb.addEventListener('click', () => mm.classList.toggle('hidden'));
+const pills = document.querySelectorAll('.filter-pill');
+const cards = document.querySelectorAll('.news-card');
+const searchInput = document.getElementById('news-search');
+let currentFilter = 'Todas';
+function applyFilters() {
+  const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+  cards.forEach(c => {
+    const cat = c.dataset.category || '';
+    const title = c.dataset.title || '';
+    const okCat = currentFilter === 'Todas' || cat === currentFilter;
+    const okSearch = !q || title.includes(q) || cat.toLowerCase().includes(q);
+    c.classList.toggle('hidden', !(okCat && okSearch));
+  });
+}
+pills.forEach(p => p.addEventListener('click', () => {
+  currentFilter = p.dataset.filter;
+  pills.forEach(x => {
+    x.classList.remove('bg-primary-container', 'text-on-primary-fixed', 'font-bold');
+    x.classList.add('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface-variant');
+  });
+  p.classList.remove('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface-variant');
+  p.classList.add('bg-primary-container', 'text-on-primary-fixed', 'font-bold');
+  applyFilters();
+}));
+if (searchInput) searchInput.addEventListener('input', applyFilters);
+function openVideoModal(id, title) {
+  document.getElementById('video-modal-title').textContent = title;
+  document.getElementById('video-modal-frame').src = 'https://www.youtube.com/embed/' + id + '?autoplay=1';
+  document.getElementById('video-modal').classList.remove('hidden');
+}
+function closeVideoModal() {
+  document.getElementById('video-modal-frame').src = '';
+  document.getElementById('video-modal').classList.add('hidden');
+}
+</script>
+</body></html>
