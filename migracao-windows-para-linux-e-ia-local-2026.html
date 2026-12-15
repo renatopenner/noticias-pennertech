@@ -132,7 +132,7 @@
 <script>
 (function(){var EPS=['https://baixa.duckdns.org:8095/monitor/api/web-analytics/hit','https://pennerflix.duckdns.org:8095/monitor/api/web-analytics/hit','https://pennerserver2.tail69feb4.ts.net/monitor/api/web-analytics/hit'];function hit(t){var b=JSON.stringify({site:'noticias',type:t||'pageview',path:location.pathname||'/',ref:document.referrer||'',target:'',label:''});for(var i=0;i<EPS.length;i++){try{if(navigator.sendBeacon){navigator.sendBeacon(EPS[i],b);return;}fetch(EPS[i],{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:b,keepalive:true});return;}catch(e){}}}if(document.readyState==='complete')hit('pageview');else window.addEventListener('load',function(){hit('pageview');});})();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Cansados de Telemetria e IA Forçada: Por Que Usuários Estão Migrando para o Linux?", "description": "Entre correções emergenciais no Windows Server/IIS e integração forçada de IA no desktop, cresce a busca por alternativas Linux e IA local.", "datePublished": "2026-12-12", "dateModified": "2026-12-15", "author": {"@type": "Person", "name": "Renato Penner", "url": "https://loja.pennertech.com.br/sobre.html"}, "publisher": {"@type": "Organization", "name": "Penner Tech Notícias", "logo": {"@type": "ImageObject", "url": "https://noticias.pennertech.com.br/img/icon-256.png"}}, "mainEntityOfPage": "https://noticias.pennertech.com.br/migracao-windows-para-linux-e-ia-local-2026.html"}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Cansados de Telemetria e IA Forçada: Por Que Usuários Estão Migrando para o Linux?", "description": "Entre correções emergenciais no Windows Server/IIS e integração forçada de IA no desktop, cresce a busca por alternativas Linux e IA local.", "image": ["https://noticias.pennertech.com.br/img/og-image.png"], "datePublished": "2026-12-12T12:00:00-03:00", "dateModified": "2026-12-15T19:55:00-03:00", "author": {"@type": "Person", "name": "Renato Penner", "url": "https://loja.pennertech.com.br/sobre.html"}, "publisher": {"@type": "Organization", "name": "Penner Tech Notícias", "logo": {"@type": "ImageObject", "url": "https://noticias.pennertech.com.br/img/icon-256.png"}}, "mainEntityOfPage": "https://noticias.pennertech.com.br/migracao-windows-para-linux-e-ia-local-2026.html"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://noticias.pennertech.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Cansados de Telemetria e IA Forçada: Por Que Usuários Estão Migrando para o Linux?", "item": "https://noticias.pennertech.com.br/migracao-windows-para-linux-e-ia-local-2026.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual o melhor Linux para quem está saindo do Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Linux Mint e Ubuntu são os mais amigáveis para iniciantes; Fedora e Pop!_OS são excelentes para desenvolvedores e uso com GPUs dedicadas."}}, {"@type": "Question", "name": "Posso testar Linux sem apagar o Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Você pode rodar via pendrive bootável (Live USB), em máquina virtual (VirtualBox/VMware) ou em dual-boot no mesmo SSD."}}, {"@type": "Question", "name": "Como saber se meu PC roda modelos de IA local no Linux ou Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Use o Simulador de PC para IA Local no Blog Penner Tech para checar requisitos de VRAM, RAM e SSD."}}]}]</script>
 </head>
 <body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
 <header class="sticky top-0 z-50 w-full bg-surface-container/95 backdrop-blur-md border-b border-outline-variant">
@@ -217,6 +217,23 @@
 <h2>Quer rodar IA local com controle total?</h2>
 <p>Seja no Windows 11 ou no Linux, você pode descobrir exatamente o que seu hardware suporta usando nosso <a href="https://blog.pennertech.com.br/calculadora-pc-ia-local.html" class="text-primary underline" target="_blank" rel="noopener">Simulador de PC para IA Local</a> no Blog Penner Tech.</p>
 </div>
+
+      <section class="rounded-xl bg-surface-container border border-outline-variant p-6 space-y-4">
+        <h2 class="font-headline-md text-on-surface">Perguntas Frequentes (FAQ)</h2>
+        <div class="space-y-3">
+          <details class="group rounded-lg bg-surface-container-low border border-outline-variant p-4">
+            <summary class="font-title-md text-on-surface cursor-pointer flex items-center justify-between gap-3">Qual o melhor Linux para quem está saindo do Windows?<span class="material-symbols-outlined text-primary text-[20px]">expand_more</span></summary>
+            <p class="font-body-sm text-on-surface-variant mt-2.5 leading-relaxed">Linux Mint e Ubuntu são os mais amigáveis para iniciantes; Fedora e Pop!_OS são excelentes para desenvolvedores e uso com GPUs dedicadas.</p>
+          </details>
+          <details class="group rounded-lg bg-surface-container-low border border-outline-variant p-4">
+            <summary class="font-title-md text-on-surface cursor-pointer flex items-center justify-between gap-3">Posso testar Linux sem apagar o Windows?<span class="material-symbols-outlined text-primary text-[20px]">expand_more</span></summary>
+            <p class="font-body-sm text-on-surface-variant mt-2.5 leading-relaxed">Sim. Você pode rodar via pendrive bootável (Live USB), em máquina virtual (VirtualBox/VMware) ou em dual-boot no mesmo SSD.</p>
+          </details>
+          <details class="group rounded-lg bg-surface-container-low border border-outline-variant p-4">
+            <summary class="font-title-md text-on-surface cursor-pointer flex items-center justify-between gap-3">Como saber se meu PC roda modelos de IA local no Linux ou Windows?<span class="material-symbols-outlined text-primary text-[20px]">expand_more</span></summary>
+            <p class="font-body-sm text-on-surface-variant mt-2.5 leading-relaxed">Use o Simulador de PC para IA Local no Blog Penner Tech para checar requisitos de VRAM, RAM e SSD.</p>
+          </details></div>
+      </section>
 
       <section class="rounded-xl bg-surface-container-low border border-outline-variant p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
