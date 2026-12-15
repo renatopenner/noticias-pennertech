@@ -1,10 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://noticias.pennertech.com.br/</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://noticias.pennertech.com.br/ia-e-modelos.html</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>
+  <url><loc>https://noticias.pennertech.com.br/ciberseguranca.html</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>
+  <url><loc>https://noticias.pennertech.com.br/hardware-e-chips.html</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>
+  <url><loc>https://noticias.pennertech.com.br/videos-penner-tech.html</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>
   <url><loc>https://noticias.pennertech.com.br/marco-legal-ia-brasil-e-busca-ia-2026.html</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://noticias.pennertech.com.br/ia-pode-quebrar-criptografia-2027-pos-quantica.html</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://noticias.pennertech.com.br/escassez-memoria-hbm-2027-impacto-pcs-celulares.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://noticias.pennertech.com.br/golpe-do-pix-e-deepfake-de-voz-dezembro-2026.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://noticias.pennertech.com.br/migracao-windows-para-linux-e-ia-local-2026.html</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://noticias.pennertech.com.br/tendencias-google-youtube-tiktok-instagram-2027.html</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://noticias.pennertech.com.br/computador-quantico-chines-jiuzhang-vs-supercomputadores.html</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://noticias.pennertech.com.br/ssd-2tb-barato-golpe-armazenamento-falso-como-testar.html</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://noticias.pennertech.com.br/diferenca-ssd-m2-sata-vs-nvme-chave-conector.html</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://noticias.pennertech.com.br/carregar-celular-noite-toda-estraga-bateria-mito-verdade.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://noticias.pennertech.com.br/tomada-inteligente-wifi-economia-energia-aparelhos-gastam-mais.html</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://noticias.pennertech.com.br/como-baixar-programas-gratis-sem-virus-baixa-certa.html</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
 </urlset>
