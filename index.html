@@ -193,6 +193,10 @@
     </div>
   </div>
   <div id="mobile-menu" class="hidden lg:hidden border-t border-outline-variant bg-surface-container-lowest px-4 py-3 space-y-2 text-sm font-semibold">
+    <div class="relative pb-2">
+      <span class="material-symbols-outlined absolute left-3 top-2 text-on-surface-variant text-[18px]">search</span>
+      <input id="mobile-news-search" type="search" placeholder="Buscar notícias..." class="w-full pl-9 pr-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary"/>
+    </div>
     <a class="block py-1 text-primary" href="/">Capa</a>
     <a class="block py-1 text-on-surface-variant" href="/ia-e-modelos.html">IA &amp; Modelos</a>
     <a class="block py-1 text-on-surface-variant" href="/ciberseguranca.html">Cibersegurança</a>
@@ -434,7 +438,7 @@
 
   <!-- 5. Bloco "Explorar por Categoria" (Arquitetura escalável para crescimento a longo prazo) -->
   <section aria-labelledby="categorias-heading">
-    <div class="flex items-center justify-between mb-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-4">
       <h2 id="categorias-heading" class="font-headline-md text-xl font-bold text-on-surface">Explorar por Categoria</h2>
       <span class="text-xs text-on-surface-variant">Navegue pelo arquivo completo de cada editoria</span>
     </div>
@@ -561,9 +565,19 @@
       </a>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <button type="button" onclick="openVideoModal('L-yId5IpNn0','O golpe do Pix que tira o dinheiro DEPOIS que cai na sua conta')" class="text-left group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:border-primary transition-colors">
+      <button type="button" onclick="openVideoModal('L-yId5IpNn0','A IA pode quebrar a criptografia até 2027?')" class="text-left group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:border-primary transition-colors">
         <div class="relative aspect-video bg-surface-container">
           <img class="w-full h-full object-cover" src="https://i.ytimg.com/vi/L-yId5IpNn0/hqdefault.jpg" alt="Golpe do Pix" loading="lazy"/>
+          <span class="absolute bottom-2 right-2 bg-black/80 text-white px-2 py-0.5 rounded text-[11px] font-bold">Short</span>
+        </div>
+        <div class="p-3">
+          <h3 class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors line-clamp-2">A IA pode quebrar a criptografia até 2027?</h3>
+        </div>
+      </button>
+
+      <button type="button" onclick="openVideoModal('E2oAR_I6kpk','O golpe do Pix que tira o dinheiro DEPOIS que cai na sua conta')" class="text-left group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:border-primary transition-colors">
+        <div class="relative aspect-video bg-surface-container">
+          <img class="w-full h-full object-cover" src="https://i.ytimg.com/vi/E2oAR_I6kpk/hqdefault.jpg" alt="Computador quântico Jiuzhang" loading="lazy"/>
           <span class="absolute bottom-2 right-2 bg-black/80 text-white px-2 py-0.5 rounded text-[11px] font-bold">Short</span>
         </div>
         <div class="p-3">
@@ -571,33 +585,23 @@
         </div>
       </button>
 
-      <button type="button" onclick="openVideoModal('E2oAR_I6kpk','4 minutos vs 2,6 bilhões de anos! Computador quântico chinês Jiuzhang')" class="text-left group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:border-primary transition-colors">
-        <div class="relative aspect-video bg-surface-container">
-          <img class="w-full h-full object-cover" src="https://i.ytimg.com/vi/E2oAR_I6kpk/hqdefault.jpg" alt="Computador quântico Jiuzhang" loading="lazy"/>
-          <span class="absolute bottom-2 right-2 bg-black/80 text-white px-2 py-0.5 rounded text-[11px] font-bold">Short</span>
-        </div>
-        <div class="p-3">
-          <h3 class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors line-clamp-2">4 minutos vs 2,6 bilhões de anos! Computador quântico chinês Jiuzhang</h3>
-        </div>
-      </button>
-
-      <button type="button" onclick="openVideoModal('aVN_aPjH1kY','SSD de 2 TB barato demais: como evitar o golpe de firmware falso')" class="text-left group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:border-primary transition-colors">
+      <button type="button" onclick="openVideoModal('aVN_aPjH1kY','4 MINUTOS vs 2,6 BILHÕES DE ANOS! Computador Quântico Chinês Jiuzhang')" class="text-left group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:border-primary transition-colors">
         <div class="relative aspect-video bg-surface-container">
           <img class="w-full h-full object-cover" src="https://i.ytimg.com/vi/aVN_aPjH1kY/hqdefault.jpg" alt="SSD 2TB falso" loading="lazy"/>
           <span class="absolute bottom-2 right-2 bg-black/80 text-white px-2 py-0.5 rounded text-[11px] font-bold">Short</span>
         </div>
         <div class="p-3">
-          <h3 class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors line-clamp-2">SSD de 2 TB barato demais: como evitar o golpe de firmware falso</h3>
+          <h3 class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors line-clamp-2">4 MINUTOS vs 2,6 BILHÕES DE ANOS! Computador Quântico Chinês Jiuzhang</h3>
         </div>
       </button>
 
-      <button type="button" onclick="openVideoModal('9ru3fxVMVfY','Carregar o celular a noite toda estraga a bateria? Mito ou verdade')" class="text-left group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:border-primary transition-colors">
+      <button type="button" onclick="openVideoModal('9ru3fxVMVfY','Apps Grátis Sem Vírus: Conheça o Baixa Certa!')" class="text-left group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:border-primary transition-colors">
         <div class="relative aspect-video bg-surface-container">
           <img class="w-full h-full object-cover" src="https://i.ytimg.com/vi/9ru3fxVMVfY/hqdefault.jpg" alt="Carregar celular à noite" loading="lazy"/>
           <span class="absolute bottom-2 right-2 bg-black/80 text-white px-2 py-0.5 rounded text-[11px] font-bold">Short</span>
         </div>
         <div class="p-3">
-          <h3 class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors line-clamp-2">Carregar o celular a noite toda estraga a bateria? Mito ou verdade</h3>
+          <h3 class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors line-clamp-2">Apps Grátis Sem Vírus: Conheça o Baixa Certa!</h3>
         </div>
       </button>
     </div>
@@ -682,8 +686,8 @@ const ALL_ARTICLES = [
 const searchInput = document.getElementById('news-search');
 const searchSec = document.getElementById('search-results-section');
 const searchGrid = document.getElementById('search-results-grid');
-function applySearch() {
-  const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+function applySearch(val) {
+  const q = (val !== undefined ? val : (searchInput ? searchInput.value : '')).trim().toLowerCase();
   if (!q) {
     searchSec.classList.add('hidden');
     searchGrid.innerHTML = '';
@@ -695,7 +699,9 @@ function applySearch() {
     ? hits.map(a => `<a href="${a.u}" class="block bg-surface-container-lowest border border-outline-variant rounded-xl p-4 hover:border-primary transition-colors"><span class="text-[11px] font-bold uppercase text-primary">${a.c}</span><h3 class="text-sm font-bold text-on-surface mt-1">${a.t}</h3></a>`).join('')
     : '<p class="text-sm text-on-surface-variant col-span-full">Nenhuma notícia encontrada para essa busca.</p>';
 }
-if (searchInput) searchInput.addEventListener('input', applySearch);
+const mobileSearchInput = document.getElementById('mobile-news-search');
+if (searchInput) searchInput.addEventListener('input', () => applySearch(searchInput.value));
+if (mobileSearchInput) mobileSearchInput.addEventListener('input', () => applySearch(mobileSearchInput.value));
 
 function openVideoModal(id, title) {
   document.getElementById('video-modal-title').textContent = title;
