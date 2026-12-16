@@ -159,853 +159,487 @@
 </script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "NewsMediaOrganization", "name": "Penner Tech Notícias", "url": "https://noticias.pennertech.com.br/", "logo": "https://noticias.pennertech.com.br/img/icon-256.png", "sameAs": ["https://blog.pennertech.com.br/", "https://loja.pennertech.com.br/", "https://www.youtube.com/@renatopenner", "https://www.instagram.com/pennerrenato/"]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Penner Tech Notícias", "url": "https://noticias.pennertech.com.br/", "inLanguage": "pt-BR"}]</script>
 </head>
-<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-fixed min-h-screen flex flex-col">
-<header class="sticky top-0 z-50 w-full bg-surface-container/95 backdrop-blur-md border-b border-outline-variant">
-  <div class="w-full max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+<!-- 1. Header Fixo Limpo -->
+<header class="sticky top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
     <div class="flex items-center gap-6">
-      <a class="flex items-center gap-2.5 shrink-0 group" href="/">
+      <a class="flex items-center gap-2.5 shrink-0" href="/">
         <img src="/img/icon-256.png" alt="Penner Tech Notícias" class="w-8 h-8 rounded-lg"/>
-        <span class="font-headline-md text-headline-md text-on-surface tracking-tight">Penner Tech <span class="text-primary">Notícias</span></span>
+        <span class="font-headline-sm text-lg font-extrabold text-on-surface tracking-tight">Penner Tech <span class="text-primary">Notícias</span></span>
       </a>
-      <nav aria-label="Ecossistema Penner Tech" class="hidden xl:flex items-center gap-5">
-        <a class="font-label-lg text-label-lg text-primary border-b-2 border-primary pb-1 font-bold transition-colors" href="/">Capa</a>
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/ia-e-modelos.html">IA</a>
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/ciberseguranca.html">Segurança</a>
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/hardware-e-chips.html">Hardware</a>
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/redes-e-infra.html">Redes &amp; Infra</a>
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/videos-penner-tech.html">Vídeos</a>
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="https://blog.pennertech.com.br/" target="_blank" rel="noopener">Blog Tech ↗</a>
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja ↗</a>
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="https://baixa.pennertech.com.br/" target="_blank" rel="noopener">Baixa Certa ↗</a>
+      <nav aria-label="Editorias" class="hidden lg:flex items-center gap-5 text-sm font-semibold">
+        <a class="text-primary border-b-2 border-primary pb-0.5" href="/">Capa</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="/ia-e-modelos.html">IA</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="/ciberseguranca.html">Cibersegurança</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="/hardware-e-chips.html">Hardware</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="/redes-e-infra.html">Redes</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="/videos-penner-tech.html">Vídeos</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja Penner Tech ↗</a>
       </nav>
     </div>
-    <div class="flex items-center gap-3">
-      <div class="relative hidden md:flex items-center">
-        <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px] pointer-events-none">search</span>
-        <input id="news-search" class="w-44 lg:w-56 pl-9 pr-3 py-1.5 rounded-lg bg-background border border-outline-variant text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" placeholder="Buscar notícias..." type="search"/>
+    <div class="flex items-center gap-2.5">
+      <div class="relative hidden sm:block w-52 md:w-64">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+        <input id="news-search" type="search" placeholder="Buscar notícias..." class="w-full pl-9 pr-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary"/>
       </div>
-      <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro" class="p-2 rounded-lg border border-outline-variant bg-surface-container-high text-on-surface hover:text-primary transition-colors flex items-center gap-1.5 text-xs font-semibold"><span id="theme-toggle-icon" class="material-symbols-outlined text-[18px]">dark_mode</span><span id="theme-toggle-label" class="hidden md:inline">Escuro</span></button>
-      <a href="https://www.youtube.com/@renatopenner?sub_confirmation=1" target="_blank" rel="noopener" class="hidden sm:inline-flex px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-bold hover:opacity-90 transition-all">
-        YouTube
-      </a>
-      <button aria-label="Abrir menu" id="mobile-menu-btn" class="xl:hidden p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high" type="button">
-        <span class="material-symbols-outlined">menu</span>
+      <button id="theme-toggle" onclick="toggleTheme()" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-xs font-semibold text-on-surface hover:border-primary transition-colors" aria-label="Alternar tema">
+        <span id="theme-icon" class="material-symbols-outlined text-[16px]">dark_mode</span>
+        <span id="theme-label" class="hidden md:inline">Escuro</span>
+      </button>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg border border-outline-variant text-on-surface" aria-label="Abrir menu">
+        <span class="material-symbols-outlined text-[20px]">menu</span>
       </button>
     </div>
   </div>
-  <div class="hidden xl:hidden bg-surface-container-low/95 backdrop-blur-md px-4 pb-5 pt-2 border-t border-outline-variant" id="mobile-menu">
-    <nav class="flex flex-col gap-2.5">
-      <a class="text-primary font-label-lg py-1" href="/">Capa Notícias</a>
-      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="/ia-e-modelos.html">Editoria: IA &amp; Modelos</a>
-      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="/ciberseguranca.html">Editoria: Cibersegurança</a>
-      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="/hardware-e-chips.html">Editoria: Hardware &amp; Chips</a>
-      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="/redes-e-infra.html">Editoria: Redes, Infra &amp; Dev</a>
-      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="/videos-penner-tech.html">Penner Tech Play (Vídeos)</a>
-      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://blog.pennertech.com.br/" target="_blank" rel="noopener">Blog Tech &amp; IA ↗</a>
-      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja Penner Tech ↗</a>
-      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://baixa.pennertech.com.br/" target="_blank" rel="noopener">Baixa Certa ↗</a>
-      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://viagens.pennertech.com.br/" target="_blank" rel="noopener">Viagens ↗</a>
-      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://baixatube.pennertech.com.br/" target="_blank" rel="noopener">BaixaTube ↗</a>
-    </nav>
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-outline-variant bg-surface-container-lowest px-4 py-3 space-y-2 text-sm font-semibold">
+    <a class="block py-1 text-primary" href="/">Capa</a>
+    <a class="block py-1 text-on-surface-variant" href="/ia-e-modelos.html">IA &amp; Modelos</a>
+    <a class="block py-1 text-on-surface-variant" href="/ciberseguranca.html">Cibersegurança</a>
+    <a class="block py-1 text-on-surface-variant" href="/hardware-e-chips.html">Hardware &amp; Chips</a>
+    <a class="block py-1 text-on-surface-variant" href="/redes-e-infra.html">Redes &amp; Infra</a>
+    <a class="block py-1 text-on-surface-variant" href="/videos-penner-tech.html">Vídeos</a>
+    <a class="block py-1 text-on-surface-variant" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja Penner Tech ↗</a>
   </div>
 </header>
-<div class="w-full bg-surface-container-lowest border-b border-outline-variant overflow-hidden">
-  <div class="max-w-7xl mx-auto px-4 md:px-8 h-10 flex items-center gap-4">
-    <div class="flex items-center gap-2 shrink-0 pr-3 border-r border-outline-variant">
-      <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-tertiary"></span></span>
-      <span class="font-label-sm text-label-sm text-tertiary tracking-wider whitespace-nowrap">EM ALTA • Google, YouTube, Instagram &amp; TikTok</span>
-    </div>
-    <div class="flex-1 overflow-hidden relative">
-      <div class="animate-ticker flex items-center gap-8 whitespace-nowrap font-body-sm text-body-sm text-on-surface-variant">
-        <a class="hover:text-primary transition-colors flex items-center gap-2" href="/microchips-sob-a-pele-rfid-nfc-tecnologia-no-corpo-humano.html"><span class="text-primary font-bold">#1</span> Marco Legal da IA e Modo IA do Google no Brasil</a>
-        <span class="text-outline-variant">•</span>
-        <a class="hover:text-primary transition-colors flex items-center gap-2" href="/wifi-7-brasil-anatel-roteadores-como-melhorar-sinal.html"><span class="text-tertiary font-bold">#2</span> CISA e NSA alertam para criptografia pós-quântica até 2027</a>
-        <span class="text-outline-variant">•</span>
-        <a class="hover:text-primary transition-colors flex items-center gap-2" href="/ia-pode-quebrar-criptografia-2027-pos-quantica.html"><span class="text-primary font-bold">#3</span> SSD de 2 TB barato: como evitar golpe de firmware falso</a>
-        <span class="text-outline-variant">•</span>
-        <a class="hover:text-primary transition-colors flex items-center gap-2" href="/homelab-proxmox-docker-servidor-caseiro-ti.html"><span class="text-tertiary font-bold">#4</span> Alerta: golpe do Pix após cair na conta e deepfake de voz</a>
-        <span class="text-outline-variant">•</span>
-        <a class="hover:text-primary transition-colors flex items-center gap-2" href="/microchips-sob-a-pele-rfid-nfc-tecnologia-no-corpo-humano.html"><span class="text-primary font-bold">#1</span> Marco Legal da IA e Modo IA do Google no Brasil</a>
-      </div>
+
+<!-- 2. Barra Compacta "EM ALTA" -->
+<div class="bg-surface-container-low border-b border-outline-variant">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-2.5 flex items-center gap-4 overflow-x-auto no-scrollbar">
+    <span class="inline-flex items-center gap-1.5 bg-primary-container text-on-primary px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider shrink-0">
+      <span class="material-symbols-outlined text-[14px]">trending_up</span>
+      EM ALTA
+    </span>
+    <div class="flex items-center gap-4 whitespace-nowrap text-xs md:text-sm font-semibold">
+      <a class="text-on-surface hover:text-primary transition-colors" href="/nubank-para-ias-conecta-chatgpt-claude-pix-mcp-2026.html">1. Nubank conecta ChatGPT e Claude via MCP</a>
+      <span class="text-outline-variant">•</span>
+      <a class="text-on-surface hover:text-primary transition-colors" href="/gpt-6-3-astra-deduz-senhas-movimento-dedos-video-2026.html">2. GPT-6.3 Astra deduz senhas em vídeo</a>
+      <span class="text-outline-variant">•</span>
+      <a class="text-on-surface hover:text-primary transition-colors" href="/samsung-suspende-galaxy-ai-premium-one-ui-9-5-s26-2026.html">3. Samsung recua em assinatura do Galaxy AI</a>
+      <span class="text-outline-variant">•</span>
+      <a class="text-on-surface hover:text-primary transition-colors" href="/chatgpt-unifica-chat-e-work-raciocinio-automatico-franquia-2026.html">4. ChatGPT unifica Chat e Work</a>
     </div>
   </div>
 </div>
 
-<main class="max-w-7xl mx-auto px-4 md:px-8 py-6 space-y-10 flex-1 w-full">
-  <section aria-label="Filtros de categoria" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-    <button class="filter-pill shrink-0 px-4 py-1.5 rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-bold transition-all" data-filter="Todas" type="button">Todas (28)</button>
-    <button class="filter-pill shrink-0 px-4 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary font-label-lg text-label-lg transition-all" data-filter="IA &amp; Modelos" type="button">IA &amp; Modelos</button>
-    <button class="filter-pill shrink-0 px-4 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary font-label-lg text-label-lg transition-all" data-filter="Cibersegurança" type="button">Cibersegurança</button>
-    <button class="filter-pill shrink-0 px-4 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary font-label-lg text-label-lg transition-all" data-filter="Hardware &amp; Chips" type="button">Hardware &amp; Chips</button>
-    <button class="filter-pill shrink-0 px-4 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary font-label-lg text-label-lg transition-all" data-filter="Windows &amp; Linux" type="button">Windows &amp; Linux</button>
-    <button class="filter-pill shrink-0 px-4 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary font-label-lg text-label-lg transition-all" data-filter="Redes &amp; Infra" type="button">Redes &amp; Infra</button>
-    <button class="filter-pill shrink-0 px-4 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary font-label-lg text-label-lg transition-all" data-filter="Vídeos Shorts" type="button">Vídeos Shorts</button>
-  </section>
-
-  <section aria-label="Destaques Principais" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-    <article class="lg:col-span-6 bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col">
-      <a href="/microchips-sob-a-pele-rfid-nfc-tecnologia-no-corpo-humano.html" class="relative aspect-video w-full overflow-hidden bg-surface-container-lowest block">
-        <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="/img/microchips-sob-a-pele.jpg" alt="Mais de 1 Mil Pessoas Já Vivem com Microchips Sob a Pele: Como Funcionam e Quais os Riscos"/>
-        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-surface-container-lowest/90 backdrop-blur-md border border-primary/30 text-primary font-label-sm text-label-sm">CIBERSEGURANÇA</span>
-      </a>
-      <div class="p-5 md:p-6 flex-1 flex flex-col justify-between space-y-4">
-        <div class="space-y-2.5">
-          <h1 class="font-headline-xl-mobile md:font-headline-lg text-headline-xl-mobile md:text-headline-lg text-on-surface group-hover:text-primary transition-colors">
-            <a href="/microchips-sob-a-pele-rfid-nfc-tecnologia-no-corpo-humano.html">Mais de 1 Mil Pessoas Já Vivem com Microchips Sob a Pele: Como Funcionam e Quais os Riscos</a>
-          </h1>
-          <p class="font-body-md text-body-md text-on-surface-variant line-clamp-3">Implantes passivos RFID e NFC do tamanho de um grão de arroz já substituem crachás, chaves e cartões em vários países — entenda a engenharia e a segurança.</p>
-        </div>
-        <div class="flex items-center justify-between pt-3 border-t border-outline-variant/60 font-body-sm text-body-sm text-on-surface-variant">
-          <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">schedule</span> 15 dez 2026 · Ciência & TI</span>
-          <span>5 min de leitura</span>
-        </div>
-      </div>
-    </article>
-
-    <div class="lg:col-span-3 flex flex-col gap-6">
-      <article class="flex-1 bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col">
-        <a href="/wifi-7-brasil-anatel-roteadores-como-melhorar-sinal.html" class="relative aspect-video w-full overflow-hidden bg-surface-container-lowest block">
-          <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmwmvTn8CWTI0wAoxGjYlpZUCpcAkLj7Q6yV5a-nCWh-dpjYpvQ_xTGlaMWn_9kIEQIpClfv3fce1BT3kCixAE-xB6hMfgr5KOdXYURcpbWYXHeOgqoeFguiveNfRLnxRyxP0RGEUCURXAFhZ77hCIZ6NkV1WpYu2LjhDLmuj8ZBhBdyeDGrawDwHivdwsD-lOKBE69jmlx9DUB0kvJq3gIxRmF7c6e-vwCFQYlPzWNr5-meuZA-m-J_vMQAFC3Pw" alt="Wi-Fi 7 no Brasil: O Que Muda na Prática, Roteadores Homologados e Como Eliminar Travamentos"/>
-          <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-surface-container-lowest/90 backdrop-blur-md border border-tertiary/30 text-tertiary font-label-sm text-label-sm">REDES & INFRA</span>
-        </a>
-        <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
-          <h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors"><a href="/wifi-7-brasil-anatel-roteadores-como-melhorar-sinal.html">Wi-Fi 7 no Brasil: O Que Muda na Prática, Roteadores Homologados e Como Eliminar Travamentos</a></h2>
-          <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-1"><span>15 dez 2026 · Redes</span><span>5 min de leitura</span></div>
-        </div>
-      </article>
-      <article class="flex-1 bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col">
-        <a href="/guia-backup-3-2-1-nas-nuvem-privada-empresas.html" class="relative aspect-video w-full overflow-hidden bg-surface-container-lowest block">
-          <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd2-2Ge-DAjDUw735zcmkUH8847Y4Ho-0KNS7CTIAJeTUK5a49tSS4Xxx4-4ozWtuwjjvlxteDjeANF0lMLxHFuILBUctLmc2pAjKU3GrIkybrya8nuRRD4eBNqM2TWqFpszLsn-Pjru8Ki9I8G59EXKlA2chrfdSVFDn5VKHqy4RGwH3n9g5XizkQ8vdDeIic6afdQSFz2EDG0PZ1uuqzYfah74KyK0VQlTZv8DytkJZyxek3pS_6OUctByudc6I" alt="Backup 3-2-1 na Prática: Como Proteger Arquivos de Empresas e Fotos Contra Ransomware"/>
-          <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-surface-container-lowest/90 backdrop-blur-md border border-primary/30 text-primary font-label-sm text-label-sm">REDES & INFRA</span>
-        </a>
-        <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
-          <h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors"><a href="/guia-backup-3-2-1-nas-nuvem-privada-empresas.html">Backup 3-2-1 na Prática: Como Proteger Arquivos de Empresas e Fotos Contra Ransomware</a></h2>
-          <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-1"><span>14 dez 2026 · Infraestrutura</span><span>5 min de leitura</span></div>
-        </div>
-      </article>
+<main class="max-w-7xl mx-auto px-4 md:px-6 py-8 space-y-12 flex-1 w-full">
+  <!-- Resultados de busca (aparece apenas quando o usuário digita) -->
+  <section id="search-results-section" class="hidden space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="font-headline-md text-xl font-bold text-on-surface">Resultados da busca</h2>
+      <button type="button" onclick="document.getElementById('news-search').value='';applySearch();" class="text-sm font-semibold text-primary hover:underline">Limpar busca</button>
     </div>
-
-    <aside class="lg:col-span-3 bg-surface-container border border-outline-variant rounded-xl p-5 flex flex-col justify-between">
-      <div class="space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-outline-variant">
-          <h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-tertiary text-[20px]">trending_up</span> Mais Lidas &amp; Em Alta</h2>
-        </div>
-        <ol class="divide-y divide-outline-variant/60">
-            <li class="py-3 first:pt-0 last:pb-0">
-              <a class="flex items-start gap-3 group" href="/microchips-sob-a-pele-rfid-nfc-tecnologia-no-corpo-humano.html">
-                <span class="font-headline-md text-headline-md text-primary shrink-0 w-6">1</span>
-                <div class="space-y-1">
-                  <p class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Marco Legal da IA e Modo IA do Google: o que muda em 2027</p>
-                  <span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[14px] text-tertiary">trending_up</span> IA & Modelos · Google
-                  </span>
-                </div>
-              </a>
-            </li>
-            <li class="py-3 first:pt-0 last:pb-0">
-              <a class="flex items-start gap-3 group" href="/wifi-7-brasil-anatel-roteadores-como-melhorar-sinal.html">
-                <span class="font-headline-md text-headline-md text-tertiary shrink-0 w-6">2</span>
-                <div class="space-y-1">
-                  <p class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">A IA pode quebrar a criptografia até 2027? Alerta CISA/NSA</p>
-                  <span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[14px] text-tertiary">trending_up</span> Cibersegurança · Vídeo
-                  </span>
-                </div>
-              </a>
-            </li>
-            <li class="py-3 first:pt-0 last:pb-0">
-              <a class="flex items-start gap-3 group" href="/homelab-proxmox-docker-servidor-caseiro-ti.html">
-                <span class="font-headline-md text-headline-md text-primary shrink-0 w-6">3</span>
-                <div class="space-y-1">
-                  <p class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Golpe do Pix após cair na conta e deepfake de voz</p>
-                  <span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[14px] text-tertiary">trending_up</span> Segurança · YouTube
-                  </span>
-                </div>
-              </a>
-            </li>
-            <li class="py-3 first:pt-0 last:pb-0">
-              <a class="flex items-start gap-3 group" href="/ia-pode-quebrar-criptografia-2027-pos-quantica.html">
-                <span class="font-headline-md text-headline-md text-tertiary shrink-0 w-6">4</span>
-                <div class="space-y-1">
-                  <p class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">SSD de 2 TB barato: como identificar golpe de firmware</p>
-                  <span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[14px] text-tertiary">trending_up</span> Hardware · Alerta
-                  </span>
-                </div>
-              </a>
-            </li>
-            <li class="py-3 first:pt-0 last:pb-0">
-              <a class="flex items-start gap-3 group" href="/marco-legal-ia-brasil-e-busca-ia-2026.html">
-                <span class="font-headline-md text-headline-md text-primary shrink-0 w-6">5</span>
-                <div class="space-y-1">
-                  <p class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Computador Quântico Jiuzhang: 4 min vs 2,6 bilhões de anos</p>
-                  <span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[14px] text-tertiary">trending_up</span> Computação Quântica
-                  </span>
-                </div>
-              </a>
-            </li></ol>
-      </div>
-    </aside>
+    <div id="search-results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   </section>
 
-  <section aria-label="Penner Tech Play" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 space-y-5">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-tertiary/15 border border-tertiary/30 flex items-center justify-center text-tertiary">
-          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+  <!-- 3. Bloco "Destaques de Hoje" -->
+  <section aria-labelledby="destaques-heading">
+    <div class="flex items-center justify-between mb-4">
+      <h2 id="destaques-heading" class="font-headline-md text-xl font-bold text-on-surface">Destaques de Hoje</h2>
+      <span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">16 dez 2026</span>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Manchete Principal (Esquerda - 5 colunas) -->
+      <article class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col hover:border-primary transition-colors">
+        <a href="/nubank-para-ias-conecta-chatgpt-claude-pix-mcp-2026.html" class="aspect-video w-full overflow-hidden bg-surface-container block">
+          <img class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300" src="/img/capa-nubank-ias-mcp.jpg" alt="Nubank para IAs: Como Funciona a Conexão com ChatGPT e Claude via MCP"/>
+        </a>
+        <div class="p-6 flex flex-col flex-1 justify-between gap-4">
+          <div class="space-y-2">
+            <span class="inline-block bg-surface-container text-primary px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider">IA &amp; MODELOS</span>
+            <h1 class="text-2xl font-extrabold text-on-surface leading-tight">
+              <a class="hover:text-primary transition-colors" href="/nubank-para-ias-conecta-chatgpt-claude-pix-mcp-2026.html">Nubank para IAs: Como Funciona a Conexão com ChatGPT e Claude via MCP para Consultar Saldo e Preparar Pix</a>
+            </h1>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              Fintech lança integração gratuita baseada no protocolo MCP que conecta assistentes externos à conta digital com aprovação obrigatória no aplicativo.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-on-surface-variant pt-3 border-t border-outline-variant">
+            <span>Por Renato Penner</span>
+            <span>•</span>
+            <span>16 dez 2026</span>
+            <span>•</span>
+            <span>4 min de leitura</span>
+          </div>
         </div>
+      </article>
+
+      <!-- 2 Destaques Secundários Empilhados (Centro - 4 colunas) -->
+      <div class="lg:col-span-4 flex flex-col gap-4">
+        <article class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-primary transition-colors">
+          <div class="flex gap-4 items-start">
+            <a href="/gpt-6-3-astra-deduz-senhas-movimento-dedos-video-2026.html" class="w-28 h-24 rounded-lg overflow-hidden shrink-0 bg-surface-container block">
+              <img class="w-full h-full object-cover" src="/img/capa-gpt-astra-senhas.jpg" alt="GPT-6.3 Astra deduz senhas em vídeo"/>
+            </a>
+            <div class="space-y-1.5">
+              <span class="inline-block bg-surface-container text-tertiary px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider">CIBERSEGURANÇA</span>
+              <h3 class="text-base font-bold text-on-surface leading-snug">
+                <a class="hover:text-primary transition-colors" href="/gpt-6-3-astra-deduz-senhas-movimento-dedos-video-2026.html">GPT-6.3 Astra Consegue Deduzir Senhas de Celular Apenas Pelo Movimento dos Dedos em Vídeo</a>
+              </h3>
+            </div>
+          </div>
+          <div class="text-xs text-on-surface-variant">16 dez 2026 • 4 min de leitura</div>
+        </article>
+
+        <article class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-primary transition-colors">
+          <div class="flex gap-4 items-start">
+            <a href="/samsung-suspende-galaxy-ai-premium-one-ui-9-5-s26-2026.html" class="w-28 h-24 rounded-lg overflow-hidden shrink-0 bg-surface-container block">
+              <img class="w-full h-full object-cover" src="/img/capa-samsung-galaxy-ai-s26.jpg" alt="Samsung Galaxy AI Premium One UI 9.5"/>
+            </a>
+            <div class="space-y-1.5">
+              <span class="inline-block bg-surface-container text-primary px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider">HARDWARE &amp; CHIPS</span>
+              <h3 class="text-base font-bold text-on-surface leading-snug">
+                <a class="hover:text-primary transition-colors" href="/samsung-suspende-galaxy-ai-premium-one-ui-9-5-s26-2026.html">Samsung Pode Adiar Assinatura Paga Galaxy AI Premium na One UI 9.5 para a Linha Galaxy S26</a>
+              </h3>
+            </div>
+          </div>
+          <div class="text-xs text-on-surface-variant">16 dez 2026 • 4 min de leitura</div>
+        </article>
+      </div>
+
+      <!-- Coluna Lateral "Mais Lidas" Top 5 (Direita - 3 colunas) -->
+      <aside class="lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between">
         <div>
-          <h2 class="font-headline-md text-headline-md text-on-surface">Penner Tech Play — Vídeos e Shorts de TI</h2>
-          <p class="font-body-sm text-body-sm text-on-surface-variant">Assista direto aqui ou veja todos os 8 vídeos na editoria</p>
+          <h3 class="text-base font-bold text-on-surface pb-3 border-b border-outline-variant flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-[20px]">bolt</span>
+            Mais Lidas
+          </h3>
+          <ol class="divide-y divide-outline-variant">
+            <li class="py-3 flex gap-3 items-start">
+              <span class="text-xl font-extrabold text-primary leading-none">1</span>
+              <a class="text-sm font-semibold text-on-surface hover:text-primary transition-colors" href="/chatgpt-unifica-chat-e-work-raciocinio-automatico-franquia-2026.html">ChatGPT unifica Chat e Work e muda franquia de raciocínio</a>
+            </li>
+            <li class="py-3 flex gap-3 items-start">
+              <span class="text-xl font-extrabold text-primary leading-none">2</span>
+              <a class="text-sm font-semibold text-on-surface hover:text-primary transition-colors" href="/openai-adia-hardware-jony-ive-2027-meta-muse-charm-2026.html">OpenAI adia dispositivo com Jony Ive para 2027; Meta dispara</a>
+            </li>
+            <li class="py-3 flex gap-3 items-start">
+              <span class="text-xl font-extrabold text-primary leading-none">3</span>
+              <a class="text-sm font-semibold text-on-surface hover:text-primary transition-colors" href="/redmi-note-18-pro-max-e-motorola-razr-flex-ces-2027.html">Xiaomi confirma Redmi Note 18 Pro Max e Motorola marca Razr Flex</a>
+            </li>
+            <li class="py-3 flex gap-3 items-start">
+              <span class="text-xl font-extrabold text-primary leading-none">4</span>
+              <a class="text-sm font-semibold text-on-surface hover:text-primary transition-colors" href="/wifi-7-brasil-anatel-roteadores-como-melhorar-sinal.html">Wi-Fi 7 no Brasil: o que muda e roteadores homologados</a>
+            </li>
+            <li class="pt-3 flex gap-3 items-start">
+              <span class="text-xl font-extrabold text-primary leading-none">5</span>
+              <a class="text-sm font-semibold text-on-surface hover:text-primary transition-colors" href="/escassez-memoria-hbm-2027-impacto-pcs-celulares.html">Crise de memória HBM para IA já encarece notebooks e SSDs</a>
+            </li>
+          </ol>
         </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4. Bloco "Últimas Notícias" (Grade enxuta 3x2 = 6 matérias mais recentes) -->
+  <section aria-labelledby="ultimas-heading">
+    <div class="flex items-center justify-between mb-4">
+      <h2 id="ultimas-heading" class="font-headline-md text-xl font-bold text-on-surface">Últimas Notícias</h2>
+      <a class="text-sm font-semibold text-primary hover:underline flex items-center gap-1" href="/ia-e-modelos.html">
+        Ver arquivo por editoria <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+      </a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col hover:border-primary transition-colors">
+        <a href="/chatgpt-unifica-chat-e-work-raciocinio-automatico-franquia-2026.html" class="aspect-video bg-surface-container block overflow-hidden">
+          <img class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300" src="/img/capa-chatgpt-chat-work.jpg" alt="ChatGPT unifica abas Chat e Work" loading="lazy"/>
+        </a>
+        <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-primary">IA &amp; MODELOS</span>
+            <h3 class="text-base font-bold text-on-surface leading-snug">
+              <a class="hover:text-primary transition-colors" href="/chatgpt-unifica-chat-e-work-raciocinio-automatico-franquia-2026.html">ChatGPT Unifica Abas Chat e Work e Ativa Raciocínio Automático: O Que Muda na Franquia de Uso</a>
+            </h3>
+          </div>
+          <span class="text-xs text-on-surface-variant">16 dez 2026 · 4 min</span>
+        </div>
+      </article>
+
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col hover:border-primary transition-colors">
+        <a href="/biblioteca-nacional-abin-lncc-ia-brasileira-10-milhoes-documentos-2026.html" class="aspect-video bg-surface-container block overflow-hidden">
+          <img class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300" src="/img/capa-ia-brasileira-biblioteca.jpg" alt="Biblioteca Nacional Abin LNCC IA brasileira" loading="lazy"/>
+        </a>
+        <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-primary">IA &amp; MODELOS</span>
+            <h3 class="text-base font-bold text-on-surface leading-snug">
+              <a class="hover:text-primary transition-colors" href="/biblioteca-nacional-abin-lncc-ia-brasileira-10-milhoes-documentos-2026.html">Biblioteca Nacional, Abin e LNCC Vão Usar Milhões de Documentos para Treinar IA Brasileira Soberana</a>
+            </h3>
+          </div>
+          <span class="text-xs text-on-surface-variant">16 dez 2026 · 4 min</span>
+        </div>
+      </article>
+
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col hover:border-primary transition-colors">
+        <a href="/circle-usdc-pede-licenca-brasil-escritorio-sao-paulo-2027.html" class="aspect-video bg-surface-container block overflow-hidden">
+          <img class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300" src="/img/capa-circle-usdc-brasil.jpg" alt="Circle USDC pede licença no Brasil" loading="lazy"/>
+        </a>
+        <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-primary">FINTECH &amp; CRIPTO</span>
+            <h3 class="text-base font-bold text-on-surface leading-snug">
+              <a class="hover:text-primary transition-colors" href="/circle-usdc-pede-licenca-brasil-escritorio-sao-paulo-2027.html">Circle, Emissora da Stablecoin USDC, Pede Licença Regulatória no Brasil e Abre Escritório em São Paulo</a>
+            </h3>
+          </div>
+          <span class="text-xs text-on-surface-variant">16 dez 2026 · 4 min</span>
+        </div>
+      </article>
+
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col hover:border-primary transition-colors">
+        <a href="/redmi-note-18-pro-max-e-motorola-razr-flex-ces-2027.html" class="aspect-video bg-surface-container block overflow-hidden">
+          <img class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300" src="/img/capa-redmi-note-18-razr-flex.jpg" alt="Redmi Note 18 Pro Max e Motorola Razr Flex" loading="lazy"/>
+        </a>
+        <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-primary">SMARTPHONES</span>
+            <h3 class="text-base font-bold text-on-surface leading-snug">
+              <a class="hover:text-primary transition-colors" href="/redmi-note-18-pro-max-e-motorola-razr-flex-ces-2027.html">Xiaomi Confirma Redmi Note 18 Pro Max para Dezembro e Motorola Marca Dobrável Razr Flex para a CES 2027</a>
+            </h3>
+          </div>
+          <span class="text-xs text-on-surface-variant">16 dez 2026 · 4 min</span>
+        </div>
+      </article>
+
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col hover:border-primary transition-colors">
+        <a href="/openai-anthropic-meta-derrubam-rede-secreta-ia-recrutamento-2026.html" class="aspect-video bg-surface-container block overflow-hidden">
+          <img class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300" src="/img/capa-ciber-rede-ia.jpg" alt="OpenAI, Anthropic e Meta desmantelam rede secreta" loading="lazy"/>
+        </a>
+        <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-tertiary">CIBERSEGURANÇA</span>
+            <h3 class="text-base font-bold text-on-surface leading-snug">
+              <a class="hover:text-primary transition-colors" href="/openai-anthropic-meta-derrubam-rede-secreta-ia-recrutamento-2026.html">OpenAI, Anthropic e Meta Desmantelam Rede Secreta Que Usava IA para Recrutamento Militar Clandestino</a>
+            </h3>
+          </div>
+          <span class="text-xs text-on-surface-variant">16 dez 2026 · 4 min</span>
+        </div>
+      </article>
+
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col hover:border-primary transition-colors">
+        <a href="/openai-adia-hardware-jony-ive-2027-meta-muse-charm-2026.html" class="aspect-video bg-surface-container block overflow-hidden">
+          <img class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300" src="/img/capa-openai-hardware-2027.jpg" alt="OpenAI adia hardware com Jony Ive para 2027" loading="lazy"/>
+        </a>
+        <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-primary">HARDWARE &amp; CHIPS</span>
+            <h3 class="text-base font-bold text-on-surface leading-snug">
+              <a class="hover:text-primary transition-colors" href="/openai-adia-hardware-jony-ive-2027-meta-muse-charm-2026.html">OpenAI Adia Dispositivo Físico de IA com Jony Ive para 2027 Enquanto Meta Dispara com o Muse Charm</a>
+            </h3>
+          </div>
+          <span class="text-xs text-on-surface-variant">16 dez 2026 · 4 min</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. Bloco "Explorar por Categoria" (Arquitetura escalável para crescimento a longo prazo) -->
+  <section aria-labelledby="categorias-heading">
+    <div class="flex items-center justify-between mb-4">
+      <h2 id="categorias-heading" class="font-headline-md text-xl font-bold text-on-surface">Explorar por Categoria</h2>
+      <span class="text-xs text-on-surface-variant">Navegue pelo arquivo completo de cada editoria</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- IA & Modelos -->
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+            <h3 class="font-bold text-lg text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">psychology</span> IA &amp; Modelos</h3>
+            <span class="text-xs font-semibold text-primary">Editoria</span>
+          </div>
+          <div class="divide-y divide-outline-variant space-y-3">
+            <a class="block pt-1 group" href="/nubank-para-ias-conecta-chatgpt-claude-pix-mcp-2026.html">
+              <p class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">Nubank para IAs: conexão com ChatGPT e Claude via MCP para saldo e Pix</p>
+              <span class="text-xs text-on-surface-variant">16 dez • 4 min</span>
+            </a>
+            <a class="block pt-3 group" href="/chatgpt-unifica-chat-e-work-raciocinio-automatico-franquia-2026.html">
+              <p class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">ChatGPT unifica abas Chat e Work e ativa raciocínio automático</p>
+              <span class="text-xs text-on-surface-variant">16 dez • 4 min</span>
+            </a>
+            <a class="block pt-3 group" href="/marco-legal-ia-brasil-e-busca-ia-2026.html">
+              <p class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">Marco Legal da IA no Brasil e o novo Modo IA do Google em 2027</p>
+              <span class="text-xs text-on-surface-variant">15 dez • 6 min</span>
+            </a>
+          </div>
+        </div>
+        <a class="inline-flex items-center justify-center w-full py-2 px-4 rounded-lg border border-outline-variant text-sm font-semibold text-primary hover:bg-surface-container-low transition-colors" href="/ia-e-modelos.html">
+          Ver tudo em IA &amp; Modelos →
+        </a>
       </div>
-      <a class="font-label-lg text-label-lg text-primary hover:underline flex items-center gap-1 shrink-0" href="/videos-penner-tech.html">Ver todos os vídeos (8) <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+
+      <!-- Cibersegurança -->
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+            <h3 class="font-bold text-lg text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-tertiary text-[20px]">shield_lock</span> Cibersegurança</h3>
+            <span class="text-xs font-semibold text-tertiary">Editoria</span>
+          </div>
+          <div class="divide-y divide-outline-variant space-y-3">
+            <a class="block pt-1 group" href="/gpt-6-3-astra-deduz-senhas-movimento-dedos-video-2026.html">
+              <p class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">GPT-6.3 Astra deduz senhas de celular pelo movimento dos dedos em vídeo</p>
+              <span class="text-xs text-on-surface-variant">16 dez • 4 min</span>
+            </a>
+            <a class="block pt-3 group" href="/openai-anthropic-meta-derrubam-rede-secreta-ia-recrutamento-2026.html">
+              <p class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">OpenAI, Anthropic e Meta desmantelam rede secreta com IA</p>
+              <span class="text-xs text-on-surface-variant">16 dez • 4 min</span>
+            </a>
+            <a class="block pt-3 group" href="/ia-pode-quebrar-criptografia-2027-pos-quantica.html">
+              <p class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">CISA e NSA alertam para criptografia pós-quântica até 2027</p>
+              <span class="text-xs text-on-surface-variant">15 dez • 5 min</span>
+            </a>
+          </div>
+        </div>
+        <a class="inline-flex items-center justify-center w-full py-2 px-4 rounded-lg border border-outline-variant text-sm font-semibold text-primary hover:bg-surface-container-low transition-colors" href="/ciberseguranca.html">
+          Ver tudo em Cibersegurança →
+        </a>
+      </div>
+
+      <!-- Hardware & Chips -->
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+            <h3 class="font-bold text-lg text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">memory</span> Hardware &amp; Chips</h3>
+            <span class="text-xs font-semibold text-primary">Editoria</span>
+          </div>
+          <div class="divide-y divide-outline-variant space-y-3">
+            <a class="block pt-1 group" href="/jbl-lanca-linha-cove-wifi-brasil-sucesso-boombox-paredoes-2026.html">
+              <p class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">JBL lança linha Cove com Wi-Fi no Brasil e revela peso dos paredões</p>
+              <span class="text-xs text-on-surface-variant">16 dez • 4 min</span>
+            </a>
+            <a class="block pt-3 group" href="/samsung-suspende-galaxy-ai-premium-one-ui-9-5-s26-2026.html">
+              <p class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">Samsung pode adiar assinatura paga Galaxy AI Premium na One UI 9.5</p>
+              <span class="text-xs text-on-surface-variant">16 dez • 4 min</span>
+            </a>
+            <a class="block pt-3 group" href="/diferenca-ssd-m2-sata-vs-nvme-chave-conector.html">
+              <p class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">Diferença entre SSD M.2 SATA e NVMe: chave, conector e velocidade</p>
+              <span class="text-xs text-on-surface-variant">15 dez • 5 min</span>
+            </a>
+          </div>
+        </div>
+        <a class="inline-flex items-center justify-center w-full py-2 px-4 rounded-lg border border-outline-variant text-sm font-semibold text-primary hover:bg-surface-container-low transition-colors" href="/hardware-e-chips.html">
+          Ver tudo em Hardware &amp; Chips →
+        </a>
+      </div>
+
+      <!-- Redes & Infra -->
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+            <h3 class="font-bold text-lg text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">router</span> Redes &amp; Infra</h3>
+            <span class="text-xs font-semibold text-primary">Editoria</span>
+          </div>
+          <div class="divide-y divide-outline-variant space-y-3">
+            <a class="block pt-1 group" href="/circle-usdc-pede-licenca-brasil-escritorio-sao-paulo-2027.html">
+              <p class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">Circle (USDC) pede licença regulatória no Brasil e abre escritório em SP</p>
+              <span class="text-xs text-on-surface-variant">16 dez • 4 min</span>
+            </a>
+            <a class="block pt-3 group" href="/wifi-7-brasil-anatel-roteadores-como-melhorar-sinal.html">
+              <p class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">Wi-Fi 7 no Brasil: o que muda, roteadores homologados e fim de travamentos</p>
+              <span class="text-xs text-on-surface-variant">15 dez • 6 min</span>
+            </a>
+            <a class="block pt-3 group" href="/homelab-proxmox-docker-servidor-caseiro-ti.html">
+              <p class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">Homelab com Proxmox e Docker: guia prático para servidor caseiro</p>
+              <span class="text-xs text-on-surface-variant">14 dez • 6 min</span>
+            </a>
+          </div>
+        </div>
+        <a class="inline-flex items-center justify-center w-full py-2 px-4 rounded-lg border border-outline-variant text-sm font-semibold text-primary hover:bg-surface-container-low transition-colors" href="/redes-e-infra.html">
+          Ver tudo em Redes &amp; Infra →
+        </a>
+      </div>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group" data-category="Vídeos Shorts" data-title="a ia pode quebrar a criptografia até 2027?">
-          <button type="button" onclick="openVideoModal('L-yId5IpNn0', 'A IA pode quebrar a criptografia até 2027?')" class="w-full text-left block">
-            <div class="relative aspect-video w-full overflow-hidden bg-background">
-              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://i.ytimg.com/vi/L-yId5IpNn0/hqdefault.jpg" alt="A IA pode quebrar a criptografia até 2027?" loading="lazy"/>
-              <div class="absolute inset-0 bg-background/30 flex items-center justify-center">
-                <div class="w-12 h-12 rounded-full bg-primary-container/90 text-on-primary-fixed flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                  <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
-                </div>
-              </div>
-              <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-surface-container-lowest/90 text-tertiary font-label-sm text-label-sm border border-tertiary/40">0:58 Shorts</span>
-            </div>
-          </button>
-          <div class="p-4 space-y-2">
-            <h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors line-clamp-2">
-              <a href="/ia-pode-quebrar-criptografia-2027-pos-quantica.html">A IA pode quebrar a criptografia até 2027?</a>
-            </h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">Shorts · Cibersegurança & IA</p>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group" data-category="Vídeos Shorts" data-title="o golpe do pix que tira o dinheiro depois que cai na sua conta">
-          <button type="button" onclick="openVideoModal('E2oAR_I6kpk', 'O golpe do Pix que tira o dinheiro DEPOIS que cai na sua conta')" class="w-full text-left block">
-            <div class="relative aspect-video w-full overflow-hidden bg-background">
-              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://i.ytimg.com/vi/E2oAR_I6kpk/hqdefault.jpg" alt="O golpe do Pix que tira o dinheiro DEPOIS que cai na sua conta" loading="lazy"/>
-              <div class="absolute inset-0 bg-background/30 flex items-center justify-center">
-                <div class="w-12 h-12 rounded-full bg-primary-container/90 text-on-primary-fixed flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                  <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
-                </div>
-              </div>
-              <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-surface-container-lowest/90 text-tertiary font-label-sm text-label-sm border border-tertiary/40">Vídeo</span>
-            </div>
-          </button>
-          <div class="p-4 space-y-2">
-            <h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors line-clamp-2">
-              <a href="/golpe-do-pix-e-deepfake-de-voz-dezembro-2026.html">O golpe do Pix que tira o dinheiro DEPOIS que cai na sua conta</a>
-            </h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">Segurança Digital · Alerta</p>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group" data-category="Vídeos Shorts" data-title="4 minutos vs 2,6 bilhões de anos! computador quântico chinês jiuzhang">
-          <button type="button" onclick="openVideoModal('aVN_aPjH1kY', '4 MINUTOS vs 2,6 BILHÕES DE ANOS! Computador Quântico Chinês Jiuzhang')" class="w-full text-left block">
-            <div class="relative aspect-video w-full overflow-hidden bg-background">
-              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://i.ytimg.com/vi/aVN_aPjH1kY/hqdefault.jpg" alt="4 MINUTOS vs 2,6 BILHÕES DE ANOS! Computador Quântico Chinês Jiuzhang" loading="lazy"/>
-              <div class="absolute inset-0 bg-background/30 flex items-center justify-center">
-                <div class="w-12 h-12 rounded-full bg-primary-container/90 text-on-primary-fixed flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                  <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
-                </div>
-              </div>
-              <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-surface-container-lowest/90 text-tertiary font-label-sm text-label-sm border border-tertiary/40">0:59 Shorts</span>
-            </div>
-          </button>
-          <div class="p-4 space-y-2">
-            <h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors line-clamp-2">
-              <a href="/computador-quantico-chines-jiuzhang-vs-supercomputadores.html">4 MINUTOS vs 2,6 BILHÕES DE ANOS! Computador Quântico Chinês Jiuzhang</a>
-            </h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">Shorts · Computação Quântica</p>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group" data-category="Vídeos Shorts" data-title="apps grátis sem vírus: conheça o baixa certa!">
-          <button type="button" onclick="openVideoModal('9ru3fxVMVfY', 'Apps Grátis Sem Vírus: Conheça o Baixa Certa!')" class="w-full text-left block">
-            <div class="relative aspect-video w-full overflow-hidden bg-background">
-              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://i.ytimg.com/vi/9ru3fxVMVfY/hqdefault.jpg" alt="Apps Grátis Sem Vírus: Conheça o Baixa Certa!" loading="lazy"/>
-              <div class="absolute inset-0 bg-background/30 flex items-center justify-center">
-                <div class="w-12 h-12 rounded-full bg-primary-container/90 text-on-primary-fixed flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                  <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
-                </div>
-              </div>
-              <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-surface-container-lowest/90 text-tertiary font-label-sm text-label-sm border border-tertiary/40">0:55 Shorts</span>
-            </div>
-          </button>
-          <div class="p-4 space-y-2">
-            <h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors line-clamp-2">
-              <a href="/como-baixar-programas-gratis-sem-virus-baixa-certa.html">Apps Grátis Sem Vírus: Conheça o Baixa Certa!</a>
-            </h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">Shorts · Windows & Segurança</p>
-          </div>
-        </article></div>
   </section>
 
-  <section aria-label="Últimas Notícias de Tecnologia" class="space-y-6">
-    <div class="flex items-center justify-between border-b border-outline-variant pb-3">
-      <h2 class="font-headline-md text-headline-md text-on-surface">Todas as Matérias &amp; Análises</h2>
-      <span class="font-body-sm text-body-sm text-on-surface-variant">18 reportagens · TI Geral &amp; Inovação</span>
+  <!-- 6. Faixa Compacta "Penner Tech Play" -->
+  <section aria-labelledby="play-heading" class="bg-surface-container-low border border-outline-variant rounded-xl p-6" id="videos">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+      <div class="flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-primary text-[26px]">play_circle</span>
+        <h2 id="play-heading" class="font-headline-md text-xl font-bold text-on-surface">Penner Tech Play</h2>
+      </div>
+      <a class="text-sm font-semibold text-primary hover:underline flex items-center gap-1" href="/videos-penner-tech.html">
+        Ver todos os vídeos →
+      </a>
     </div>
-    <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="IA & Modelos" data-title="chatgpt unifica abas chat e work e ativa raciocínio automático: o que muda na franquia de uso openai consolida conversa tradicional e ambiente de tarefas em uma única interface no chatgpt; modo instant segue ilimitado, mas raciocínio avançado compartilha cota com o codex.">
-          <a href="/chatgpt-unifica-chat-e-work-raciocinio-automatico-franquia-2026.html" class="block relative aspect-video w-full overflow-hidden bg-white">
-            <img class="w-full h-full object-contain p-3 group-hover:scale-[1.02] transition-transform duration-300" src="/img/og-image.png" alt="ChatGPT Unifica Abas Chat e Work e Ativa Raciocínio Automático: O Que Muda na Franquia de Uso" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">IA & MODELOS</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/chatgpt-unifica-chat-e-work-raciocinio-automatico-franquia-2026.html">ChatGPT Unifica Abas Chat e Work e Ativa Raciocínio Automático: O Que Muda na Franquia de Uso</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">OpenAI consolida conversa tradicional e ambiente de tarefas em uma única interface no ChatGPT; modo Instant segue ilimitado, mas raciocínio avançado compartilha cota com o Codex.</p>
-            </div>
-            <div class="flex items-center justify-between pt-2 border-t border-outline-variant/60 text-body-sm text-on-surface-variant">
-              <span>16 dez 2026 · 4 min</span>
-              <a href="/chatgpt-unifica-chat-e-work-raciocinio-automatico-franquia-2026.html" class="text-primary font-semibold hover:underline">Ler →</a>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="IA & Modelos" data-title="biblioteca nacional, abin e lncc vão usar milhões de documentos para treinar ia brasileira soberana protocolo de intenções prevê licenciamento de mais de 3 milhões de documentos de livre acesso da biblioteca nacional para desenvolver modelos de linguagem nacionais focados em segurança cibernética.">
-          <a href="/biblioteca-nacional-abin-lncc-ia-brasileira-10-milhoes-documentos-2026.html" class="block relative aspect-video w-full overflow-hidden bg-white">
-            <img class="w-full h-full object-contain p-3 group-hover:scale-[1.02] transition-transform duration-300" src="/img/og-image.png" alt="Biblioteca Nacional, Abin e LNCC Vão Usar Milhões de Documentos para Treinar IA Brasileira Soberana" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">IA & MODELOS</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/biblioteca-nacional-abin-lncc-ia-brasileira-10-milhoes-documentos-2026.html">Biblioteca Nacional, Abin e LNCC Vão Usar Milhões de Documentos para Treinar IA Brasileira Soberana</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Protocolo de intenções prevê licenciamento de mais de 3 milhões de documentos de livre acesso da Biblioteca Nacional para desenvolver modelos de linguagem nacionais focados em segurança cibernética.</p>
-            </div>
-            <div class="flex items-center justify-between pt-2 border-t border-outline-variant/60 text-body-sm text-on-surface-variant">
-              <span>16 dez 2026 · 4 min</span>
-              <a href="/biblioteca-nacional-abin-lncc-ia-brasileira-10-milhoes-documentos-2026.html" class="text-primary font-semibold hover:underline">Ler →</a>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Redes & Infra" data-title="circle, emissora da stablecoin usdc, pede licença regulatória no brasil e abre escritório em são paulo companhia protocolou pedido para atuar como spsav após o marco regulatório de ativos virtuais e inaugura base na faria lima em janeiro de 2027.">
-          <a href="/circle-usdc-pede-licenca-brasil-escritorio-sao-paulo-2027.html" class="block relative aspect-video w-full overflow-hidden bg-white">
-            <img class="w-full h-full object-contain p-3 group-hover:scale-[1.02] transition-transform duration-300" src="/img/og-image.png" alt="Circle, Emissora da Stablecoin USDC, Pede Licença Regulatória no Brasil e Abre Escritório em São Paulo" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">FINTECH & CRIPTO</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/circle-usdc-pede-licenca-brasil-escritorio-sao-paulo-2027.html">Circle, Emissora da Stablecoin USDC, Pede Licença Regulatória no Brasil e Abre Escritório em São Paulo</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Companhia protocolou pedido para atuar como SPSAV após o marco regulatório de ativos virtuais e inaugura base na Faria Lima em janeiro de 2027.</p>
-            </div>
-            <div class="flex items-center justify-between pt-2 border-t border-outline-variant/60 text-body-sm text-on-surface-variant">
-              <span>16 dez 2026 · 4 min</span>
-              <a href="/circle-usdc-pede-licenca-brasil-escritorio-sao-paulo-2027.html" class="text-primary font-semibold hover:underline">Ler →</a>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Hardware & Chips" data-title="xiaomi confirma redmi note 18 pro max para dezembro e motorola marca dobrável razr flex para a ces 2027 redmi note 18 estreia em 22 de dezembro com versão pro max que muda de cor; já a motorola confirma lançamento do dobrável estilo livro razr flex para 6 de janeiro.">
-          <a href="/redmi-note-18-pro-max-e-motorola-razr-flex-ces-2027.html" class="block relative aspect-video w-full overflow-hidden bg-white">
-            <img class="w-full h-full object-contain p-3 group-hover:scale-[1.02] transition-transform duration-300" src="/img/poco-x8-pro-5g.webp" alt="Xiaomi Confirma Redmi Note 18 Pro Max para Dezembro e Motorola Marca Dobrável Razr Flex para a CES 2027" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">SMARTPHONES</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/redmi-note-18-pro-max-e-motorola-razr-flex-ces-2027.html">Xiaomi Confirma Redmi Note 18 Pro Max para Dezembro e Motorola Marca Dobrável Razr Flex para a CES 2027</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Redmi Note 18 estreia em 22 de dezembro com versão Pro Max que muda de cor; já a Motorola confirma lançamento do dobrável estilo livro Razr Flex para 6 de janeiro.</p>
-            </div>
-            <div class="flex items-center justify-between pt-2 border-t border-outline-variant/60 text-body-sm text-on-surface-variant">
-              <span>16 dez 2026 · 4 min</span>
-              <a href="/redmi-note-18-pro-max-e-motorola-razr-flex-ces-2027.html" class="text-primary font-semibold hover:underline">Ler →</a>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Cibersegurança" data-title="openai, anthropic e meta desmantelam rede secreta que usava ia para recrutamento militar clandestino em relatório coordenado inédito, gigantes de tecnologia revelam operação multiplataforma que usava bots e modelos de ia para enganar candidatos a emprego estrangeiros.">
-          <a href="/openai-anthropic-meta-derrubam-rede-secreta-ia-recrutamento-2026.html" class="block relative aspect-video w-full overflow-hidden bg-white">
-            <img class="w-full h-full object-contain p-3 group-hover:scale-[1.02] transition-transform duration-300" src="/img/og-image.png" alt="OpenAI, Anthropic e Meta Desmantelam Rede Secreta Que Usava IA para Recrutamento Militar Clandestino" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">CIBERSEGURANÇA</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/openai-anthropic-meta-derrubam-rede-secreta-ia-recrutamento-2026.html">OpenAI, Anthropic e Meta Desmantelam Rede Secreta Que Usava IA para Recrutamento Militar Clandestino</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Em relatório coordenado inédito, gigantes de tecnologia revelam operação multiplataforma que usava bots e modelos de IA para enganar candidatos a emprego estrangeiros.</p>
-            </div>
-            <div class="flex items-center justify-between pt-2 border-t border-outline-variant/60 text-body-sm text-on-surface-variant">
-              <span>16 dez 2026 · 4 min</span>
-              <a href="/openai-anthropic-meta-derrubam-rede-secreta-ia-recrutamento-2026.html" class="text-primary font-semibold hover:underline">Ler →</a>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="IA & Modelos" data-title="nubank para ias: como funciona a conexão com chatgpt e claude via mcp para consultar saldo e preparar pix fintech lança integração gratuita baseada no protocolo mcp que conecta chatgpt, claude e grok à conta digital para consultas financeiras e preparo de pix com aprovação no app.">
-          <a href="/nubank-para-ias-conecta-chatgpt-claude-pix-mcp-2026.html" class="block relative aspect-video w-full overflow-hidden bg-white">
-            <img class="w-full h-full object-contain p-3 group-hover:scale-[1.02] transition-transform duration-300" src="/img/og-image.png" alt="Nubank para IAs: Como Funciona a Conexão com ChatGPT e Claude via MCP para Consultar Saldo e Preparar Pix" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">IA & MODELOS</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/nubank-para-ias-conecta-chatgpt-claude-pix-mcp-2026.html">Nubank para IAs: Como Funciona a Conexão com ChatGPT e Claude via MCP para Consultar Saldo e Preparar Pix</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Fintech lança integração gratuita baseada no protocolo MCP que conecta ChatGPT, Claude e Grok à conta digital para consultas financeiras e preparo de Pix com aprovação no app.</p>
-            </div>
-            <div class="flex items-center justify-between pt-2 border-t border-outline-variant/60 text-body-sm text-on-surface-variant">
-              <span>16 dez 2026 · 4 min</span>
-              <a href="/nubank-para-ias-conecta-chatgpt-claude-pix-mcp-2026.html" class="text-primary font-semibold hover:underline">Ler →</a>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Cibersegurança" data-title="gpt-6.3 astra consegue deduzir senhas de celular apenas pelo movimento dos dedos em vídeo experimento viral mostrou que o novo modelo multimodal da openai acertou o pin de um smartphone em 4 de 5 vídeos sem mostrar a tela; veja os limites do teste e como se proteger.">
-          <a href="/gpt-6-3-astra-deduz-senhas-movimento-dedos-video-2026.html" class="block relative aspect-video w-full overflow-hidden bg-white">
-            <img class="w-full h-full object-contain p-3 group-hover:scale-[1.02] transition-transform duration-300" src="/img/apple-iphone-17-pro-max-256gb.webp" alt="GPT-6.3 Astra Consegue Deduzir Senhas de Celular Apenas Pelo Movimento dos Dedos em Vídeo" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">CIBERSEGURANÇA</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/gpt-6-3-astra-deduz-senhas-movimento-dedos-video-2026.html">GPT-6.3 Astra Consegue Deduzir Senhas de Celular Apenas Pelo Movimento dos Dedos em Vídeo</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Experimento viral mostrou que o novo modelo multimodal da OpenAI acertou o PIN de um smartphone em 4 de 5 vídeos sem mostrar a tela; veja os limites do teste e como se proteger.</p>
-            </div>
-            <div class="flex items-center justify-between pt-2 border-t border-outline-variant/60 text-body-sm text-on-surface-variant">
-              <span>16 dez 2026 · 4 min</span>
-              <a href="/gpt-6-3-astra-deduz-senhas-movimento-dedos-video-2026.html" class="text-primary font-semibold hover:underline">Ler →</a>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Hardware & Chips" data-title="samsung pode adiar assinatura paga galaxy ai premium na one ui 9.5 para a linha galaxy s26 compilações beta recentes da one ui 9.5 removeram referências a planos pagos e limites de créditos do galaxy ai, indicando possível recuo na cobrança.">
-          <a href="/samsung-suspende-galaxy-ai-premium-one-ui-9-5-s26-2026.html" class="block relative aspect-video w-full overflow-hidden bg-white">
-            <img class="w-full h-full object-contain p-3 group-hover:scale-[1.02] transition-transform duration-300" src="/img/galaxy-s26-ultra-512gb.webp" alt="Samsung Pode Adiar Assinatura Paga Galaxy AI Premium na One UI 9.5 para a Linha Galaxy S26" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">HARDWARE & CHIPS</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/samsung-suspende-galaxy-ai-premium-one-ui-9-5-s26-2026.html">Samsung Pode Adiar Assinatura Paga Galaxy AI Premium na One UI 9.5 para a Linha Galaxy S26</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Compilações beta recentes da One UI 9.5 removeram referências a planos pagos e limites de créditos do Galaxy AI, indicando possível recuo na cobrança.</p>
-            </div>
-            <div class="flex items-center justify-between pt-2 border-t border-outline-variant/60 text-body-sm text-on-surface-variant">
-              <span>16 dez 2026 · 4 min</span>
-              <a href="/samsung-suspende-galaxy-ai-premium-one-ui-9-5-s26-2026.html" class="text-primary font-semibold hover:underline">Ler →</a>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Hardware & Chips" data-title="openai adia dispositivo físico de ia com jony ive para 2027 enquanto meta dispara com o muse charm dispositivo sem tela desenhado por jony ive não terá prévia em 2026; enquanto isso, meta supera expectativas com o muse charm e htc prepara pingente de ia.">
-          <a href="/openai-adia-hardware-jony-ive-2027-meta-muse-charm-2026.html" class="block relative aspect-video w-full overflow-hidden bg-white">
-            <img class="w-full h-full object-contain p-3 group-hover:scale-[1.02] transition-transform duration-300" src="/img/smartwatch-samsung-galaxy-watch8-40mm.webp" alt="OpenAI Adia Dispositivo Físico de IA com Jony Ive para 2027 Enquanto Meta Dispara com o Muse Charm" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">HARDWARE & CHIPS</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/openai-adia-hardware-jony-ive-2027-meta-muse-charm-2026.html">OpenAI Adia Dispositivo Físico de IA com Jony Ive para 2027 Enquanto Meta Dispara com o Muse Charm</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Dispositivo sem tela desenhado por Jony Ive não terá prévia em 2026; enquanto isso, Meta supera expectativas com o Muse Charm e HTC prepara pingente de IA.</p>
-            </div>
-            <div class="flex items-center justify-between pt-2 border-t border-outline-variant/60 text-body-sm text-on-surface-variant">
-              <span>16 dez 2026 · 4 min</span>
-              <a href="/openai-adia-hardware-jony-ive-2027-meta-muse-charm-2026.html" class="text-primary font-semibold hover:underline">Ler →</a>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Hardware & Chips" data-title="jbl lança linha cove com wi-fi no brasil e revela que país responde por dois terços das vendas da boombox harman apresenta caixas residenciais jbl cove (m1, p1 e x1) entre r$ 2.599 e r$ 3.799 e destaca o peso único da cultura dos paredões de som no mercado brasileiro.">
-          <a href="/jbl-lanca-linha-cove-wifi-brasil-sucesso-boombox-paredoes-2026.html" class="block relative aspect-video w-full overflow-hidden bg-white">
-            <img class="w-full h-full object-contain p-3 group-hover:scale-[1.02] transition-transform duration-300" src="/img/jbl-boombox4.webp" alt="JBL Lança Linha Cove com Wi-Fi no Brasil e Revela Que País Responde Por Dois Terços das Vendas da Boombox" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">HARDWARE & CHIPS</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/jbl-lanca-linha-cove-wifi-brasil-sucesso-boombox-paredoes-2026.html">JBL Lança Linha Cove com Wi-Fi no Brasil e Revela Que País Responde Por Dois Terços das Vendas da Boombox</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Harman apresenta caixas residenciais JBL Cove (M1, P1 e X1) entre R$ 2.599 e R$ 3.799 e destaca o peso único da cultura dos paredões de som no mercado brasileiro.</p>
-            </div>
-            <div class="flex items-center justify-between pt-2 border-t border-outline-variant/60 text-body-sm text-on-surface-variant">
-              <span>16 dez 2026 · 4 min</span>
-              <a href="/jbl-lanca-linha-cove-wifi-brasil-sucesso-boombox-paredoes-2026.html" class="text-primary font-semibold hover:underline">Ler →</a>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Cibersegurança" data-title="mais de 1 mil pessoas já vivem com microchips sob a pele: como funcionam e quais os riscos entenda como funcionam os microchips subcutâneos sem bateria usados para abrir portas e armazenar dados, e quais os riscos de clonagem e privacidade.">
-          <a href="/microchips-sob-a-pele-rfid-nfc-tecnologia-no-corpo-humano.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="/img/microchips-sob-a-pele.jpg" alt="Mais de 1 Mil Pessoas Já Vivem com Microchips Sob a Pele: Como Funcionam e Quais os Riscos" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">CIBERSEGURANÇA</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/microchips-sob-a-pele-rfid-nfc-tecnologia-no-corpo-humano.html">Mais de 1 Mil Pessoas Já Vivem com Microchips Sob a Pele: Como Funcionam e Quais os Riscos</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Entenda como funcionam os microchips subcutâneos sem bateria usados para abrir portas e armazenar dados, e quais os riscos de clonagem e privacidade.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>15 dez 2026 · Ciência & TI</span>
-              <span>5 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Redes & Infra" data-title="wi-fi 7 no brasil: o que muda na prática, roteadores homologados e como eliminar travamentos entenda como funciona o wi-fi 7 (mlo), quando vale trocar de roteador e como resolver quedas de internet, bufferbloat e cgnat em casa ou na empresa.">
-          <a href="/wifi-7-brasil-anatel-roteadores-como-melhorar-sinal.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmwmvTn8CWTI0wAoxGjYlpZUCpcAkLj7Q6yV5a-nCWh-dpjYpvQ_xTGlaMWn_9kIEQIpClfv3fce1BT3kCixAE-xB6hMfgr5KOdXYURcpbWYXHeOgqoeFguiveNfRLnxRyxP0RGEUCURXAFhZ77hCIZ6NkV1WpYu2LjhDLmuj8ZBhBdyeDGrawDwHivdwsD-lOKBE69jmlx9DUB0kvJq3gIxRmF7c6e-vwCFQYlPzWNr5-meuZA-m-J_vMQAFC3Pw" alt="Wi-Fi 7 no Brasil: O Que Muda na Prática, Roteadores Homologados e Como Eliminar Travamentos" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">REDES & INFRA</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/wifi-7-brasil-anatel-roteadores-como-melhorar-sinal.html">Wi-Fi 7 no Brasil: O Que Muda na Prática, Roteadores Homologados e Como Eliminar Travamentos</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Entenda como funciona o Wi-Fi 7 (MLO), quando vale trocar de roteador e como resolver quedas de internet, bufferbloat e CGNAT em casa ou na empresa.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>15 dez 2026 · Redes</span>
-              <span>5 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Redes & Infra" data-title="backup 3-2-1 na prática: como proteger arquivos de empresas e fotos contra ransomware aprenda a montar uma rotina de backup 3-2-1 real combinando ssds locais, nas/nuvem privada e cópia offline imutável.">
-          <a href="/guia-backup-3-2-1-nas-nuvem-privada-empresas.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd2-2Ge-DAjDUw735zcmkUH8847Y4Ho-0KNS7CTIAJeTUK5a49tSS4Xxx4-4ozWtuwjjvlxteDjeANF0lMLxHFuILBUctLmc2pAjKU3GrIkybrya8nuRRD4eBNqM2TWqFpszLsn-Pjru8Ki9I8G59EXKlA2chrfdSVFDn5VKHqy4RGwH3n9g5XizkQ8vdDeIic6afdQSFz2EDG0PZ1uuqzYfah74KyK0VQlTZv8DytkJZyxek3pS_6OUctByudc6I" alt="Backup 3-2-1 na Prática: Como Proteger Arquivos de Empresas e Fotos Contra Ransomware" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-tertiary/30 text-tertiary">REDES & INFRA</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/guia-backup-3-2-1-nas-nuvem-privada-empresas.html">Backup 3-2-1 na Prática: Como Proteger Arquivos de Empresas e Fotos Contra Ransomware</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Aprenda a montar uma rotina de backup 3-2-1 real combinando SSDs locais, NAS/nuvem privada e cópia offline imutável.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>14 dez 2026 · Infraestrutura</span>
-              <span>5 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Redes & Infra" data-title="homelab com proxmox e docker: como transformar um mini pc em servidor profissional por que profissionais de ti e devs estão montando servidores caseiros com proxmox ve e docker para hospedar serviços, backups e monitoramento.">
-          <a href="/homelab-proxmox-docker-servidor-caseiro-ti.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1wNu9_rRNbaPtUZmESgWAJJ6OtbabnJtbhHxYGZbycDUtoNLYlZq8rpcM1eS4WcMNeyDe8B9eeAbS7DEuWghW9qfhWpydxUstlFSe-tA21ybNVdTo9UT62rReyRyW_n9Xq_ciIywTHXt1-ryfnHtoyP2Zb50GextTZwyFzmFc341FS8MZp7nFp5g2_X-l_zCdciuX_gkZJYrm0VxCQsUyhyCIp3jYTVL2bTO3U4zQt2UAEhV9x2NteyzunSg5MfM" alt="Homelab com Proxmox e Docker: Como Transformar um Mini PC em Servidor Profissional" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">REDES & INFRA</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/homelab-proxmox-docker-servidor-caseiro-ti.html">Homelab com Proxmox e Docker: Como Transformar um Mini PC em Servidor Profissional</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Por que profissionais de TI e devs estão montando servidores caseiros com Proxmox VE e Docker para hospedar serviços, backups e monitoramento.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>13 dez 2026 · Servidores</span>
-              <span>5 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Redes & Infra" data-title="postgresql, apis rápidas e cache: 5 ajustes que multiplicam a performance de sistemas guia prático de engenharia de software sobre indexação no postgresql, jsonb, n+1 queries e cache eficiente para apis em produção.">
-          <a href="/postgresql-performance-apis-boas-praticas-desenvolvimento.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNTUHEJDBwHIPmZAPDAv9FYEfc9X1S2oaJlYscLQ-NBeXv91LXaGRIWngxKrJidqY1IhT0mKmXEMc_O9ygAHRotS56myE1CR2XvNQ49pBWncEZVgt5_7Pvd9awzklzQktZYZJJl0hz-Qs0VO6qrOLCrQneeAzt6Hx7iwqVqUd3bXU7ettZEanhYcFBme751Nv2GQQ2rVYAFTZv8BhXpcWBnn6Q3IiGevZuglOAcWN1ngJAzVR49EpbKZxDg4Ib2b0" alt="PostgreSQL, APIs Rápidas e Cache: 5 Ajustes Que Multiplicam a Performance de Sistemas" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">REDES & INFRA</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/postgresql-performance-apis-boas-praticas-desenvolvimento.html">PostgreSQL, APIs Rápidas e Cache: 5 Ajustes Que Multiplicam a Performance de Sistemas</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Guia prático de engenharia de software sobre indexação no PostgreSQL, JSONB, N+1 queries e cache eficiente para APIs em produção.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>11 dez 2026 · Dev & Dados</span>
-              <span>5 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Redes & Infra" data-title="acesso remoto seguro em ti: por que empresas estão migrando para soluções próprias e vpn mesh entenda como funciona o acesso remoto com servidor próprio (como rustdesk oss) combinado com vpn wireguard/tailscale e autenticação forte.">
-          <a href="/acesso-remoto-seguro-rustdesk-vpn-empresas-ti.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa-nxDUmOZTbQQ9MD-rhvmGI27onuqWh6d7EbmRU5B1e9qRus8FPiOY03S2aYFNmFP-M7dSsmLyZaBppyvstsXZbf6RxvbM0m7nM2LJ1_B3QfjHLZ4mXPZglr1zVX8_iv6KoYFcPE301SWkDP7MxLMFWt5ZovzztYq1VigVWTjIeLlQ-5Y98nsjXQNW64GbH_G1lwnV_AD-U8aN1vatKCDV_digybbXTN1fU4ZeIX_hIOO6_-4b-636GXUTCZ3dk4" alt="Acesso Remoto Seguro em TI: Por Que Empresas Estão Migrando Para Soluções Próprias e VPN Mesh" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-tertiary/30 text-tertiary">REDES & INFRA</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/acesso-remoto-seguro-rustdesk-vpn-empresas-ti.html">Acesso Remoto Seguro em TI: Por Que Empresas Estão Migrando Para Soluções Próprias e VPN Mesh</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Entenda como funciona o acesso remoto com servidor próprio (como RustDesk OSS) combinado com VPN WireGuard/Tailscale e autenticação forte.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>09 dez 2026 · Suporte & Segurança</span>
-              <span>4 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="IA & Modelos" data-title="marco legal da ia no brasil e o novo modo ia do google: o que muda na prática em 2027 debate no congresso define regras por nível de risco enquanto google integra modo ia com agenda e fotos; entenda o impacto para devs, seo e negócios.">
-          <a href="/marco-legal-ia-brasil-e-busca-ia-2026.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs-xOf4ucWqBV8niZeBhSjG0x51vncM3QIlevs1_2KzN_mwI93itlfAwyE1ryhTj3bjH8wA4tcP4GO554-ON8aWFe0aRod72M4x-RkR0OGr7cLMSsO1vFmdlN0PeobiUEKMzA_KLf50GvOWYR6SvTo0IGt8ml1V9Tzc7vRVOJnGbyCcIgqcsqK19BYFlMfFCJ5mGgLHNi-TigDKaesYwKXBTCgYZYBbgoo0CO4gY0rsrtN3CpPGT16r822ATiq4_0" alt="Marco Legal da IA no Brasil e o Novo Modo IA do Google: O Que Muda na Prática em 2027" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">IA & MODELOS</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/marco-legal-ia-brasil-e-busca-ia-2026.html">Marco Legal da IA no Brasil e o Novo Modo IA do Google: O Que Muda na Prática em 2027</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Debate no Congresso define regras por nível de risco enquanto Google integra Modo IA com Agenda e Fotos; entenda o impacto para devs, SEO e negócios.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>15 dez 2026 · Atualizado hoje</span>
-              <span>6 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Cibersegurança" data-title="a ia pode quebrar a criptografia até 2027? cisa e nsa alertam para migração pós-quântica entenda a corrida entre agentes autônomos de ia, computação quântica e a transição urgente para criptografia pós-quântica (pqc) em servidores e vpns.">
-          <a href="/ia-pode-quebrar-criptografia-2027-pos-quantica.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWJ3wng1Y70sm4N5hKAbeHZynlmCGA-VDjrhVjjS2FY0iV0k6beQxScqPGAoytTpFG0-qKfL7uQnfCkdaF5ECGoLfyMC9UHWqLb6ziKPI7hfKLAYe8q9AQzYtmlW-IgqX93r3GOcq1b9YWFiEFRNhy3eBwDZM9jfAMD8D__SVuq8uwT2Bt02jVmKErPhPqa8OR86sWjgshMC-Q3kFChNnX5_cEeafLwio4q7JbvUJ-O-Eor6ZHXHBuqbIawKyP7vg" alt="A IA Pode Quebrar a Criptografia até 2027? CISA e NSA Alertam para Migração Pós-Quântica" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-tertiary/30 text-tertiary">CIBERSEGURANÇA</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/ia-pode-quebrar-criptografia-2027-pos-quantica.html">A IA Pode Quebrar a Criptografia até 2027? CISA e NSA Alertam para Migração Pós-Quântica</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Entenda a corrida entre agentes autônomos de IA, computação quântica e a transição urgente para criptografia pós-quântica (PQC) em servidores e VPNs.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>14 dez 2026 · Vídeo + Análise</span>
-              <span>5 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Hardware & Chips" data-title="crise de memória hbm para ia em 2027 já encarece notebooks, ssds e smartphones escassez de chips de memória pressiona preços de eletrônicos, notebooks e ssds nvme e faz consumidores segurarem celulares por mais tempo.">
-          <a href="/escassez-memoria-hbm-2027-impacto-pcs-celulares.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8_HI93pcFx77WYSI-pTNLZqgr0iGfUfLYn7mAvGgYt0zLmwjRWGf4hJU6FEsW23jZD31EaiaUte4b2SsrKGE62J2cjgaDeIgcakjiDvrF2wQxmoMKbPYzTJl8HQrcjs_BreLyV5q516gU7Rfr0e2nkhX-ozw370yXnfS9C-jSLVzT8zmnTu7ybUAZkaj7zi-8W14tC_g-lkAczQxO47KWr5cTgu1eC4183vrrBpkwJQ4VqCPCXh_XeoVqfGKQzYM" alt="Crise de Memória HBM para IA em 2027 Já Encarece Notebooks, SSDs e Smartphones" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">HARDWARE & CHIPS</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/escassez-memoria-hbm-2027-impacto-pcs-celulares.html">Crise de Memória HBM para IA em 2027 Já Encarece Notebooks, SSDs e Smartphones</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Escassez de chips de memória pressiona preços de eletrônicos, notebooks e SSDs NVMe e faz consumidores segurarem celulares por mais tempo.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>13 dez 2026</span>
-              <span>5 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Cibersegurança" data-title="golpe do pix após cair na conta e deepfakes de voz: como se proteger no fim de ano entenda a mecânica do golpe que tenta reverter o pix após o pagamento cair na conta e os cuidados práticos contra clonagem de voz com ia.">
-          <a href="/golpe-do-pix-e-deepfake-de-voz-dezembro-2026.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://i.ytimg.com/vi/E2oAR_I6kpk/hqdefault.jpg" alt="Golpe do Pix Após Cair na Conta e Deepfakes de Voz: Como se Proteger no Fim de Ano" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-tertiary/30 text-tertiary">CIBERSEGURANÇA</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/golpe-do-pix-e-deepfake-de-voz-dezembro-2026.html">Golpe do Pix Após Cair na Conta e Deepfakes de Voz: Como se Proteger no Fim de Ano</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Entenda a mecânica do golpe que tenta reverter o Pix após o pagamento cair na conta e os cuidados práticos contra clonagem de voz com IA.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>10 dez 2026 · Vídeo Completo</span>
-              <span>5 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Windows & Linux" data-title="cansados de telemetria e ia forçada: por que usuários estão migrando para o linux? entre correções emergenciais no windows server/iis e integração forçada de ia no desktop, cresce a busca por alternativas linux e ia local.">
-          <a href="/migracao-windows-para-linux-e-ia-local-2026.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV_f0d1iKud49YKkvKw52VrS6q2Q7o3swPHE93CLvEOJ6_aRqj71mE1ikE0nj_TrLjXLlUZG_y6RQjY16xuoVp6fzkcL_2TRofLCzajtTnTwNVC227MZrtnxwhqVklZHqj8zXMIGTKGEnqtz8jrnf9__QIlQLh2VeJRLyfnzSNWbcQcpu-4JNAPmwQWaYQ2AbK6CrLVjwvQIXqeZpbcoChoELPnPSLZefPrxUmGMm4Y3HjPvsdQFve-EhZILLG8aY" alt="Cansados de Telemetria e IA Forçada: Por Que Usuários Estão Migrando para o Linux?" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">WINDOWS & LINUX</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/migracao-windows-para-linux-e-ia-local-2026.html">Cansados de Telemetria e IA Forçada: Por Que Usuários Estão Migrando para o Linux?</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Entre correções emergenciais no Windows Server/IIS e integração forçada de IA no desktop, cresce a busca por alternativas Linux e IA local.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>12 dez 2026</span>
-              <span>5 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="IA & Modelos" data-title="retrospectiva google 2026, social seo no tiktok/instagram e o cansaço de conteúdo genérico análise das tendências do google, youtube, tiktok e instagram neste fechamento de 2026 — e os 4 ajustes para fazer seu celular durar anos.">
-          <a href="/tendencias-google-youtube-tiktok-instagram-2027.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvXMt8O1figDgGcub0OoSRzOmaz_uM_m08LLxSiypVl3C-ajdxnAE86l0kaXkFsGl1q5Vu4oLtya7vdmsSTksSQGaKdCycPJ6mnYWW3AhZCkG5dvspkyW3YyNhm6bIsgm8_bu6lVHpDLK_2DoBp5jy7F9QVS_H2rSozRjQmSYbUOX-7vdAFzJaxcRSo3GpThUZNNsA_UHs--0_9mPm-gTgemXixo7zcHXiT7H_zrmtslEJrgXAm84aHm42v9rW8ME" alt="Retrospectiva Google 2026, Social SEO no TikTok/Instagram e o Cansaço de Conteúdo Genérico" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">IA & MODELOS</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/tendencias-google-youtube-tiktok-instagram-2027.html">Retrospectiva Google 2026, Social SEO no TikTok/Instagram e o Cansaço de Conteúdo Genérico</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Análise das tendências do Google, YouTube, TikTok e Instagram neste fechamento de 2026 — e os 4 ajustes para fazer seu celular durar anos.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>11 dez 2026 · Vídeo + Tendências</span>
-              <span>5 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Hardware & Chips" data-title="4 minutos vs 2,6 bilhões de anos: o que o computador quântico chinês jiuzhang muda na ti computador quântico fotônico resolveu em minutos uma tarefa que levaria bilhões de anos em supercomputadores clássicos; assista ao vídeo.">
-          <a href="/computador-quantico-chines-jiuzhang-vs-supercomputadores.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://i.ytimg.com/vi/aVN_aPjH1kY/hqdefault.jpg" alt="4 Minutos vs 2,6 Bilhões de Anos: O Que o Computador Quântico Chinês Jiuzhang Muda na TI" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">HARDWARE & CHIPS</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/computador-quantico-chines-jiuzhang-vs-supercomputadores.html">4 Minutos vs 2,6 Bilhões de Anos: O Que o Computador Quântico Chinês Jiuzhang Muda na TI</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Computador quântico fotônico resolveu em minutos uma tarefa que levaria bilhões de anos em supercomputadores clássicos; assista ao vídeo.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>07 dez 2026 · Vídeo Shorts</span>
-              <span>4 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Hardware & Chips" data-title="ssd ou pendrive de 2 tb por r$ 80? como identificar golpe de armazenamento falso aprenda a identificar anúncios fraudulentos de ssds e pendrives de 2 tb baratos e quais ferramentas gratuitas revelam a capacidade real.">
-          <a href="/ssd-2tb-barato-golpe-armazenamento-falso-como-testar.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIvrRCz1iF089bcrZuVUxfndKDhKTdaNw6VAVYROoNj-aTjD5XYnRf3fkxAHdGDAaty9h1_n2Qa9RBLU8gIyIakUhFNoSfsulca72UG5GJyxA1bHt_kG3bZqcc_745FI-reQRKvY4Jo1WGREXF1IDwQRQmJGmIKHMAgaxnl8a2Q8eShad9c7zwqqBuJVwmm9b4KBq3LRmJaYT601JvF9SUqWfyqqb3mdzyOhVritjDCLz2ipHaFe0JTSEG8pCwqG8" alt="SSD ou Pendrive de 2 TB por R$ 80? Como Identificar Golpe de Armazenamento Falso" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-tertiary/30 text-tertiary">HARDWARE & CHIPS</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/ssd-2tb-barato-golpe-armazenamento-falso-como-testar.html">SSD ou Pendrive de 2 TB por R$ 80? Como Identificar Golpe de Armazenamento Falso</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Aprenda a identificar anúncios fraudulentos de SSDs e pendrives de 2 TB baratos e quais ferramentas gratuitas revelam a capacidade real.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>06 dez 2026 · Alerta Hardware</span>
-              <span>4 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Hardware & Chips" data-title="m.2 não é sinônimo de nvme: a chave do conector que evita compra errada de ssd guia visual e direto para diferenciar m.2 sata de m.2 nvme pcie antes de fazer upgrade no seu notebook ou pc.">
-          <a href="/diferenca-ssd-m2-sata-vs-nvme-chave-conector.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaynCTZxHtsza9NQPfYqRgp3hdrdRtXXZYzMCBgS-4jMwLXUEcWHZipeqgPsvVTz7T1aJgxaMqH03HMnjLb6ZOWqTApZnrSActp1fQE0OX5ZNb0YUqfW2hp4QX9j7MGpuq4NmNJIUj8j737jZR8vs032TILtZNoB0eqc7oEHmdeSA-eENxtx-wTzx7KHRKGRSbKOaRylpHhtRGddwps7mKufrp99gTKQ4QkvMmd7OTYNLgGyeQzdouEwVwJVasZcI" alt="M.2 Não é Sinônimo de NVMe: A Chave do Conector Que Evita Compra Errada de SSD" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">HARDWARE & CHIPS</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/diferenca-ssd-m2-sata-vs-nvme-chave-conector.html">M.2 Não é Sinônimo de NVMe: A Chave do Conector Que Evita Compra Errada de SSD</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Guia visual e direto para diferenciar M.2 SATA de M.2 NVMe PCIe antes de fazer upgrade no seu notebook ou PC.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>08 dez 2026 · Guia Técnico</span>
-              <span>4 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Vídeos Shorts" data-title="carregar o celular a noite toda estraga a bateria? o que a engenharia diz em 2027 descubra se deixar o smartphone na tomada de madrugada reduz a vida útil da bateria e como carregadores gan protegem o aparelho.">
-          <a href="/carregar-celular-noite-toda-estraga-bateria-mito-verdade.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://i.ytimg.com/vi/-kfuvocPRjU/hqdefault.jpg" alt="Carregar o Celular a Noite Toda Estraga a Bateria? O Que a Engenharia Diz em 2027" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-tertiary/30 text-tertiary">VÍDEOS SHORTS</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/carregar-celular-noite-toda-estraga-bateria-mito-verdade.html">Carregar o Celular a Noite Toda Estraga a Bateria? O Que a Engenharia Diz em 2027</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Descubra se deixar o smartphone na tomada de madrugada reduz a vida útil da bateria e como carregadores GaN protegem o aparelho.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>09 dez 2026 · Vídeo Shorts</span>
-              <span>3 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Vídeos Shorts" data-title="os 5 aparelhos que mais gastam energia e como automação wi-fi barata reduz a conta veja quais equipamentos pesam na fatura de luz e como transformar aparelhos comuns em inteligentes por menos de r$ 40.">
-          <a href="/tomada-inteligente-wifi-economia-energia-aparelhos-gastam-mais.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://i.ytimg.com/vi/D-vsk5T37W0/hqdefault.jpg" alt="Os 5 Aparelhos Que Mais Gastam Energia e Como Automação Wi-Fi Barata Reduz a Conta" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-tertiary/30 text-tertiary">VÍDEOS SHORTS</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/tomada-inteligente-wifi-economia-energia-aparelhos-gastam-mais.html">Os 5 Aparelhos Que Mais Gastam Energia e Como Automação Wi-Fi Barata Reduz a Conta</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Veja quais equipamentos pesam na fatura de luz e como transformar aparelhos comuns em inteligentes por menos de R$ 40.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>12 dez 2026 · Vídeo Shorts</span>
-              <span>4 min de leitura</span>
-            </div>
-          </div>
-        </article>
-        <article class="news-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden hover:border-primary-container/50 transition-colors group flex flex-col" data-category="Windows & Linux" data-title="botão falso de download e malware: o guia para baixar programas grátis sem vírus entenda como funcionam os golpes de download patrocinado no google e conheça o portal baixa certa da penner tech.">
-          <a href="/como-baixar-programas-gratis-sem-virus-baixa-certa.html" class="block relative aspect-video w-full overflow-hidden bg-surface-container-lowest">
-            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://i.ytimg.com/vi/9ru3fxVMVfY/hqdefault.jpg" alt="Botão Falso de Download e Malware: O Guia Para Baixar Programas Grátis Sem Vírus" loading="lazy"/>
-            <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm border border-primary/30 text-primary">WINDOWS & LINUX</span>
-          </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                <a href="/como-baixar-programas-gratis-sem-virus-baixa-certa.html">Botão Falso de Download e Malware: O Guia Para Baixar Programas Grátis Sem Vírus</a>
-              </h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Entenda como funcionam os golpes de download patrocinado no Google e conheça o portal Baixa Certa da Penner Tech.</p>
-            </div>
-            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/50">
-              <span>06 dez 2026 · Vídeo + Segurança</span>
-              <span>3 min de leitura</span>
-            </div>
-          </div>
-        </article></div>
-  </section>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <button type="button" onclick="openVideoModal('L-yId5IpNn0','O golpe do Pix que tira o dinheiro DEPOIS que cai na sua conta')" class="text-left group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:border-primary transition-colors">
+        <div class="relative aspect-video bg-surface-container">
+          <img class="w-full h-full object-cover" src="https://i.ytimg.com/vi/L-yId5IpNn0/hqdefault.jpg" alt="Golpe do Pix" loading="lazy"/>
+          <span class="absolute bottom-2 right-2 bg-black/80 text-white px-2 py-0.5 rounded text-[11px] font-bold">Short</span>
+        </div>
+        <div class="p-3">
+          <h3 class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors line-clamp-2">O golpe do Pix que tira o dinheiro DEPOIS que cai na sua conta</h3>
+        </div>
+      </button>
 
-  <section class="rounded-xl bg-surface-container-low border border-outline-variant p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-    <div>
-      <h2 class="font-headline-sm text-on-surface mb-1">Ecossistema Penner Tech</h2>
-      <p class="font-body-sm text-on-surface-variant">Acesse nossos guias profundos de IA, catálogo de hardware testado e ferramentas gratuitas.</p>
-    </div>
-    <div class="flex flex-wrap gap-3">
-      <a href="https://blog.pennertech.com.br/" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-sm font-bold">Blog Tech &amp; IA ↗</a>
-      <a href="https://loja.pennertech.com.br/" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-sm">Loja Penner Tech ↗</a>
-      <a href="https://baixa.pennertech.com.br/" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-sm">Baixa Certa ↗</a>
-      <a href="https://viagens.pennertech.com.br/" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-sm">Viagens ↗</a>
-      <a href="https://baixatube.pennertech.com.br/" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-sm">BaixaTube ↗</a>
+      <button type="button" onclick="openVideoModal('E2oAR_I6kpk','4 minutos vs 2,6 bilhões de anos! Computador quântico chinês Jiuzhang')" class="text-left group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:border-primary transition-colors">
+        <div class="relative aspect-video bg-surface-container">
+          <img class="w-full h-full object-cover" src="https://i.ytimg.com/vi/E2oAR_I6kpk/hqdefault.jpg" alt="Computador quântico Jiuzhang" loading="lazy"/>
+          <span class="absolute bottom-2 right-2 bg-black/80 text-white px-2 py-0.5 rounded text-[11px] font-bold">Short</span>
+        </div>
+        <div class="p-3">
+          <h3 class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors line-clamp-2">4 minutos vs 2,6 bilhões de anos! Computador quântico chinês Jiuzhang</h3>
+        </div>
+      </button>
+
+      <button type="button" onclick="openVideoModal('aVN_aPjH1kY','SSD de 2 TB barato demais: como evitar o golpe de firmware falso')" class="text-left group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:border-primary transition-colors">
+        <div class="relative aspect-video bg-surface-container">
+          <img class="w-full h-full object-cover" src="https://i.ytimg.com/vi/aVN_aPjH1kY/hqdefault.jpg" alt="SSD 2TB falso" loading="lazy"/>
+          <span class="absolute bottom-2 right-2 bg-black/80 text-white px-2 py-0.5 rounded text-[11px] font-bold">Short</span>
+        </div>
+        <div class="p-3">
+          <h3 class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors line-clamp-2">SSD de 2 TB barato demais: como evitar o golpe de firmware falso</h3>
+        </div>
+      </button>
+
+      <button type="button" onclick="openVideoModal('9ru3fxVMVfY','Carregar o celular a noite toda estraga a bateria? Mito ou verdade')" class="text-left group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:border-primary transition-colors">
+        <div class="relative aspect-video bg-surface-container">
+          <img class="w-full h-full object-cover" src="https://i.ytimg.com/vi/9ru3fxVMVfY/hqdefault.jpg" alt="Carregar celular à noite" loading="lazy"/>
+          <span class="absolute bottom-2 right-2 bg-black/80 text-white px-2 py-0.5 rounded text-[11px] font-bold">Short</span>
+        </div>
+        <div class="p-3">
+          <h3 class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors line-clamp-2">Carregar o celular a noite toda estraga a bateria? Mito ou verdade</h3>
+        </div>
+      </button>
     </div>
   </section>
 </main>
 
-<div id="video-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="bg-surface-container border border-outline-variant rounded-xl max-w-3xl w-full overflow-hidden">
-    <div class="flex items-center justify-between px-5 py-3 border-b border-outline-variant">
-      <h3 id="video-modal-title" class="font-headline-sm text-on-surface"></h3>
-      <button type="button" onclick="closeVideoModal()" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high"><span class="material-symbols-outlined">close</span></button>
+<!-- Modal Penner Tech Play -->
+<div id="video-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closeVideoModal()">
+  <div class="bg-surface-container border border-outline-variant rounded-xl max-w-2xl w-full overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-outline-variant">
+      <h3 id="video-modal-title" class="text-sm font-bold text-on-surface truncate pr-4">Penner Tech Play</h3>
+      <button type="button" onclick="closeVideoModal()" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
     </div>
     <div class="aspect-video w-full bg-black">
-      <iframe id="video-modal-frame" class="w-full h-full" src="" title="YouTube player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <iframe id="video-modal-frame" class="w-full h-full" src="" title="Penner Tech Play" allow="autoplay; encrypted-media" allowfullscreen></iframe>
     </div>
   </div>
 </div>
-<footer class="w-full bg-surface-container-lowest mt-14 border-t border-outline-variant/60">
-  <div class="max-w-7xl mx-auto px-4 md:px-8 py-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-    <div class="flex flex-col gap-1.5">
-      <a class="font-headline-sm text-headline-sm text-on-surface font-bold flex items-center gap-2" href="/">
-        <img src="/img/icon-256.png" alt="" class="w-6 h-6 rounded"/>
-        <span>Penner Tech Notícias</span>
-      </a>
-      <p class="font-body-sm text-body-sm text-on-surface-variant">Por Renato Penner · Engenheiro da Computação. Cobertura de TI, IA, Cibersegurança e Hardware.</p>
+
+<!-- 7. Rodapé Editorial Limpo -->
+<footer class="w-full bg-surface-container-lowest border-t border-outline-variant mt-12">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+      <span class="font-bold text-on-surface">Penner Tech Notícias</span>
+      <span class="hidden sm:inline text-outline-variant">•</span>
+      <p class="text-sm text-on-surface-variant">© 2026 Penner Tech Notícias. Todos os direitos reservados.</p>
     </div>
-    <nav aria-label="Ecossistema Penner Tech" class="flex flex-wrap items-center gap-5 text-sm font-medium">
-      <a class="text-primary hover:text-on-surface transition-colors" href="https://blog.pennertech.com.br/" target="_blank" rel="noopener">Blog Tech &amp; IA</a>
-      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja Penner Tech</a>
-      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://baixa.pennertech.com.br/" target="_blank" rel="noopener">Baixa Certa</a>
-      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://viagens.pennertech.com.br/" target="_blank" rel="noopener">Viagens</a>
-      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://baixatube.pennertech.com.br/" target="_blank" rel="noopener">BaixaTube</a>
-      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://www.youtube.com/@renatopenner" target="_blank" rel="noopener">YouTube</a>
-      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://www.instagram.com/pennerrenato/" target="_blank" rel="noopener">Instagram</a>
+    <nav aria-label="Ecossistema Penner Tech" class="flex flex-wrap items-center justify-center gap-5 text-sm text-on-surface-variant">
+      <a class="hover:text-primary transition-colors" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja Penner Tech</a>
+      <a class="hover:text-primary transition-colors" href="https://blog.pennertech.com.br/" target="_blank" rel="noopener">Blog Tech &amp; IA</a>
+      <a class="hover:text-primary transition-colors" href="https://baixa.pennertech.com.br/" target="_blank" rel="noopener">Baixa Certa</a>
+      <a class="hover:text-primary transition-colors" href="https://viagens.pennertech.com.br/" target="_blank" rel="noopener">Viagens</a>
+      <a class="hover:text-primary transition-colors" href="https://baixatube.pennertech.com.br/" target="_blank" rel="noopener">BaixaTube</a>
     </nav>
   </div>
 </footer>
-<script>
 
+<script>
 function syncThemeButton() {
   var isDark = document.documentElement.classList.contains('dark');
-  var ic = document.getElementById('theme-toggle-icon');
-  var lb = document.getElementById('theme-toggle-label');
+  var ic = document.getElementById('theme-icon');
+  var lb = document.getElementById('theme-label');
   if (ic) ic.textContent = isDark ? 'light_mode' : 'dark_mode';
   if (lb) lb.textContent = isDark ? 'Claro' : 'Escuro';
 }
@@ -1018,31 +652,51 @@ syncThemeButton();
 
 const mb = document.getElementById('mobile-menu-btn'), mm = document.getElementById('mobile-menu');
 if (mb && mm) mb.addEventListener('click', () => mm.classList.toggle('hidden'));
-const pills = document.querySelectorAll('.filter-pill');
-const cards = document.querySelectorAll('.news-card');
+
+const ALL_ARTICLES = [
+  {t:'Nubank para IAs: Como Funciona a Conexão com ChatGPT e Claude via MCP para Consultar Saldo e Preparar Pix',u:'/nubank-para-ias-conecta-chatgpt-claude-pix-mcp-2026.html',c:'IA & Modelos'},
+  {t:'GPT-6.3 Astra Consegue Deduzir Senhas de Celular Apenas Pelo Movimento dos Dedos em Vídeo',u:'/gpt-6-3-astra-deduz-senhas-movimento-dedos-video-2026.html',c:'Cibersegurança'},
+  {t:'Samsung Pode Adiar Assinatura Paga Galaxy AI Premium na One UI 9.5 para a Linha Galaxy S26',u:'/samsung-suspende-galaxy-ai-premium-one-ui-9-5-s26-2026.html',c:'Hardware & Chips'},
+  {t:'ChatGPT Unifica Abas Chat e Work e Ativa Raciocínio Automático: O Que Muda na Franquia de Uso',u:'/chatgpt-unifica-chat-e-work-raciocinio-automatico-franquia-2026.html',c:'IA & Modelos'},
+  {t:'Biblioteca Nacional, Abin e LNCC Vão Usar Milhões de Documentos para Treinar IA Brasileira Soberana',u:'/biblioteca-nacional-abin-lncc-ia-brasileira-10-milhoes-documentos-2026.html',c:'IA & Modelos'},
+  {t:'Circle, Emissora da Stablecoin USDC, Pede Licença Regulatória no Brasil e Abre Escritório em São Paulo',u:'/circle-usdc-pede-licenca-brasil-escritorio-sao-paulo-2027.html',c:'Redes & Infra'},
+  {t:'Xiaomi Confirma Redmi Note 18 Pro Max para Dezembro e Motorola Marca Dobrável Razr Flex para a CES 2027',u:'/redmi-note-18-pro-max-e-motorola-razr-flex-ces-2027.html',c:'Hardware & Chips'},
+  {t:'OpenAI, Anthropic e Meta Desmantelam Rede Secreta Que Usava IA para Recrutamento Militar Clandestino',u:'/openai-anthropic-meta-derrubam-rede-secreta-ia-recrutamento-2026.html',c:'Cibersegurança'},
+  {t:'OpenAI Adia Dispositivo Físico de IA com Jony Ive para 2027 Enquanto Meta Dispara com o Muse Charm',u:'/openai-adia-hardware-jony-ive-2027-meta-muse-charm-2026.html',c:'Hardware & Chips'},
+  {t:'JBL Lança Linha Cove com Wi-Fi no Brasil e Revela Que País Responde Por Dois Terços das Vendas da Boombox',u:'/jbl-lanca-linha-cove-wifi-brasil-sucesso-boombox-paredoes-2026.html',c:'Hardware & Chips'},
+  {t:'Wi-Fi 7 no Brasil: O Que Muda na Prática, Roteadores Homologados e Como Eliminar Travamentos',u:'/wifi-7-brasil-anatel-roteadores-como-melhorar-sinal.html',c:'Redes & Infra'},
+  {t:'Marco Legal da IA no Brasil e o Novo Modo IA do Google: O Que Muda na Prática em 2027',u:'/marco-legal-ia-brasil-e-busca-ia-2026.html',c:'IA & Modelos'},
+  {t:'CISA e NSA Alertam para Criptografia Pós-Quântica até 2027',u:'/ia-pode-quebrar-criptografia-2027-pos-quantica.html',c:'Cibersegurança'},
+  {t:'Crise de Memória HBM para IA em 2027 Já Encarece Notebooks, SSDs e Smartphones',u:'/escassez-memoria-hbm-2027-impacto-pcs-celulares.html',c:'Hardware & Chips'},
+  {t:'Mais de 1 Mil Pessoas Já Vivem com Microchips Sob a Pele: Como Funcionam e Quais os Riscos',u:'/microchips-sob-a-pele-rfid-nfc-tecnologia-no-corpo-humano.html',c:'Cibersegurança'},
+  {t:'Diferença entre SSD M.2 SATA e NVMe: Chave, Conector e Velocidade',u:'/diferenca-ssd-m2-sata-vs-nvme-chave-conector.html',c:'Hardware & Chips'},
+  {t:'Homelab com Proxmox e Docker: Guia Prático para Servidor Caseiro de TI',u:'/homelab-proxmox-docker-servidor-caseiro-ti.html',c:'Redes & Infra'},
+  {t:'Guia de Backup 3-2-1 com NAS e Nuvem Privada para Empresas',u:'/guia-backup-3-2-1-nas-nuvem-privada-empresas.html',c:'Redes & Infra'},
+  {t:'Acesso Remoto Seguro com RustDesk e VPN para Empresas de TI',u:'/acesso-remoto-seguro-rustdesk-vpn-empresas-ti.html',c:'Redes & Infra'},
+  {t:'Migração de Windows para Linux e IA Local em 2026',u:'/migracao-windows-para-linux-e-ia-local-2026.html',c:'Hardware & Chips'},
+  {t:'SSD de 2 TB Barato: Como Evitar o Golpe de Armazenamento Falso',u:'/ssd-2tb-barato-golpe-armazenamento-falso-como-testar.html',c:'Hardware & Chips'},
+  {t:'Tomada Inteligente Wi-Fi e Economia de Energia',u:'/tomada-inteligente-wifi-economia-energia-aparelhos-gastam-mais.html',c:'Hardware & Chips'},
+  {t:'Carregar o Celular a Noite Toda Estraga a Bateria? Mito ou Verdade',u:'/carregar-celular-noite-toda-estraga-bateria-mito-verdade.html',c:'Hardware & Chips'}
+];
+
 const searchInput = document.getElementById('news-search');
-let currentFilter = 'Todas';
-function applyFilters() {
+const searchSec = document.getElementById('search-results-section');
+const searchGrid = document.getElementById('search-results-grid');
+function applySearch() {
   const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-  cards.forEach(c => {
-    const cat = c.dataset.category || '';
-    const title = c.dataset.title || '';
-    const okCat = currentFilter === 'Todas' || cat === currentFilter;
-    const okSearch = !q || title.includes(q) || cat.toLowerCase().includes(q);
-    c.classList.toggle('hidden', !(okCat && okSearch));
-  });
+  if (!q) {
+    searchSec.classList.add('hidden');
+    searchGrid.innerHTML = '';
+    return;
+  }
+  const hits = ALL_ARTICLES.filter(a => a.t.toLowerCase().includes(q) || a.c.toLowerCase().includes(q)).slice(0, 12);
+  searchSec.classList.remove('hidden');
+  searchGrid.innerHTML = hits.length
+    ? hits.map(a => `<a href="${a.u}" class="block bg-surface-container-lowest border border-outline-variant rounded-xl p-4 hover:border-primary transition-colors"><span class="text-[11px] font-bold uppercase text-primary">${a.c}</span><h3 class="text-sm font-bold text-on-surface mt-1">${a.t}</h3></a>`).join('')
+    : '<p class="text-sm text-on-surface-variant col-span-full">Nenhuma notícia encontrada para essa busca.</p>';
 }
-pills.forEach(p => p.addEventListener('click', () => {
-  currentFilter = p.dataset.filter;
-  pills.forEach(x => {
-    x.classList.remove('bg-primary-container', 'text-on-primary-fixed', 'font-bold');
-    x.classList.add('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface-variant');
-  });
-  p.classList.remove('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface-variant');
-  p.classList.add('bg-primary-container', 'text-on-primary-fixed', 'font-bold');
-  applyFilters();
-}));
-if (searchInput) searchInput.addEventListener('input', applyFilters);
+if (searchInput) searchInput.addEventListener('input', applySearch);
+
 function openVideoModal(id, title) {
   document.getElementById('video-modal-title').textContent = title;
   document.getElementById('video-modal-frame').src = 'https://www.youtube.com/embed/' + id + '?autoplay=1';
