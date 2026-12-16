@@ -58,3 +58,8 @@ Pensada para crescimento a longo prazo sem poluir ou alongar a página inicial:
 - [Baixa Certa](https://baixa.pennertech.com.br/)
 - [Viagens Penner Tech](https://viagens.pennertech.com.br/)
 - [BaixaTube Web](https://baixatube.pennertech.com.br/)
+
+## Regra Editorial Obrigatória — Guias Completos com Imagens Passo a Passo (16/12/2026)
+- **Guias completos e didáticos:** Sempre que um artigo citar um processo técnico relevante (ex.: instalação limpa do Windows, pendrive bootável, Hiren's BootCD PE, particionamento), criar ou vincular um guia completo ensinando o processo do zero ao fim.
+- **Imagens ilustrativas em cada etapa:** O leitor precisa visualizar cada passo importante. Gerar imagens 16:9 únicas e ilustrativas no **ChatGPT Web** ou **Gemini Web** para a capa e para as etapas do passo a passo, mesmo que o processo leve mais tempo.
+- **Zero imagens repetidas:** Nunca reutilizar a mesma imagem de capa entre postagens diferentes; usar capas inéditas ou fotos reais exclusivas do ecossistema Penner Tech (`loja.pennertech.com.br` / `noticias.pennertech.com.br`).
