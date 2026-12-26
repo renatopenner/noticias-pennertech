@@ -66,3 +66,22 @@ Pensada para crescimento a longo prazo sem poluir ou alongar a página inicial:
 
 ## Regra de Conteúdo em Guias de Produtos — Opinião Real de Compradores (16/12/2026)
 - **Opinião real dos compradores:** Em todo artigo ou guia do blog que recomende produtos (Mercado Livre ou outras lojas), pesquisar e incluir uma seção com a **opinião real dos compradores** (média de estrelas obtida na plataforma, pontos positivos mais elogiados e ressalvas reais citadas nos comentários), nunca inventando avaliações.
+
+## Atualização de Fim de Ano (25/12/2026 — 54 URLs no `sitemap.xml`)
+- **15 novas notícias recentes de TI (17–25 dez 2026):**
+  - `ataques-sistemas-ia-sobem-800-por-cento-aws-2026.html`
+  - `microsoft-antecipa-criptografia-pos-quantica-para-2027.html`
+  - `eua-aprovam-controle-exportacao-chips-ia-na-nuvem-2026.html`
+  - `ransomware-brasil-cresce-68-por-cento-2026-defesa-ti.html`
+  - `agentes-ia-descobrem-falhas-criticas-linux-firefox-2026.html`
+  - `ferramentas-invasao-com-ia-barateiam-ataques-2026.html`
+  - `turntag-malware-infraestrutura-critica-sistemas-industriais.html`
+  - `escassez-chips-memoria-pressiona-celulares-basicos-2027.html`
+  - `data-centers-ia-brasil-energia-interior-paulista-2026.html`
+  - `mudancas-sistemas-corporativos-janeiro-2027-ti.html`
+  - `rei-charles-alerta-natal-2026-sobre-ia-valores-humanos.html`
+  - `passkeys-fido2-fim-das-senhas-empresas-2027.html`
+  - `wifi-7-e-cabeamento-cat6-home-office-2027.html`
+  - `ia-local-vs-nuvem-custos-vram-2027.html`
+  - `geo-como-aparecer-buscas-ia-2027-guia-ti.html`
+- **Capa (`index.html`), 4 editorias e `sitemap.xml` (54 URLs)** atualizados e sincronizados no GitHub e `pennerserver2`.
