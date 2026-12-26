@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<title>OpenAI Quebra Barreira em Chips da Etched com Kernel à 97% do Limite e Nvidia Lança Nemotron 3.5 Decision — Penner Tech Notícias</title>
+<meta name="description" content="Modelo da OpenAI otimizou kernel inédito para aceleradores Etched em 28 horas atingindo 97% de eficiência, enquanto Nvidia acelera decisões de agentes para milissegundos."/>
+<link rel="canonical" href="https://noticias.pennertech.com.br/openai-kernel-chips-etched-e-nvidia-nemotron-decision-2026.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Penner Tech Notícias"/>
+<meta property="og:title" content="OpenAI Quebra Barreira em Chips da Etched com Kernel à 97% do Limite e Nvidia Lança Nemotron 3.5 Decision"/>
+<meta property="og:description" content="Modelo da OpenAI otimizou kernel inédito para aceleradores Etched em 28 horas atingindo 97% de eficiência, enquanto Nvidia acelera decisões de agentes para milissegundos."/>
+<meta property="og:url" content="https://noticias.pennertech.com.br/openai-kernel-chips-etched-e-nvidia-nemotron-decision-2026.html"/>
+<meta property="og:locale" content="pt_BR"/>
+<meta property="og:image" content="https://noticias.pennertech.com.br/img/capa-etched-nvidia-nemotron-2026.jpg"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="256x256" href="/img/icon-256.png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>(function(){try{var s=localStorage.getItem('pennertech_noticias_theme');if(s==='dark')document.documentElement.classList.add('dark');else document.documentElement.classList.remove('dark');}catch(e){}})();</script>
+<style>
+  :root{--pt-bg:#faf8ff;--pt-surface:#faf8ff;--pt-surface-dim:#d2d9f4;--pt-surface-lowest:#ffffff;--pt-surface-low:#f2f3ff;--pt-surface-container:#eaedff;--pt-surface-container-high:#e2e7ff;--pt-surface-container-highest:#dae2fd;--pt-surface-variant:#dae2fd;--pt-surface-bright:#faf8ff;--pt-on-bg:#131b2e;--pt-on-surface:#131b2e;--pt-on-surface-variant:#3f4850;--pt-primary:#006194;--pt-primary-container:#007bb9;--pt-on-primary:#ffffff;--pt-on-primary-fixed:#fdfcff;--pt-on-primary-container:#fdfcff;--pt-tertiary:#894d00;--pt-tertiary-container:#ac6200;--pt-on-tertiary:#ffffff;--pt-outline:#707881;--pt-outline-variant:#bfc7d2;}
+  html.dark{--pt-bg:#0d1322;--pt-surface:#0d1322;--pt-surface-dim:#0d1322;--pt-surface-lowest:#080e1d;--pt-surface-low:#151b2b;--pt-surface-container:#191f2f;--pt-surface-container-high:#242a3a;--pt-surface-container-highest:#2f3445;--pt-surface-variant:#2f3445;--pt-surface-bright:#333949;--pt-on-bg:#dde2f7;--pt-on-surface:#dde2f7;--pt-on-surface-variant:#bdc8d1;--pt-primary:#8ed5ff;--pt-primary-container:#38bdf8;--pt-on-primary:#00354a;--pt-on-primary-fixed:#001e2c;--pt-on-primary-container:#004965;--pt-tertiary:#ffc176;--pt-tertiary-container:#f1a02b;--pt-on-tertiary:#472a00;--pt-outline:#87929a;--pt-outline-variant:#3e484f;}
+  .article-body h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.45rem;font-weight:700;color:var(--pt-on-surface);margin-top:2rem;margin-bottom:0.75rem;}
+  .article-body p{color:var(--pt-on-surface-variant);line-height:1.75;margin-bottom:1.15rem;font-size:1.04rem;}
+</style>
+<script id="tailwind-config">
+  tailwind.config={darkMode:"class",theme:{extend:{colors:{"background":"var(--pt-bg)","surface":"var(--pt-surface)","surface-dim":"var(--pt-surface-dim)","surface-container-lowest":"var(--pt-surface-lowest)","surface-container-low":"var(--pt-surface-low)","surface-container":"var(--pt-surface-container)","surface-container-high":"var(--pt-surface-container-high)","surface-container-highest":"var(--pt-surface-container-highest)","surface-variant":"var(--pt-surface-variant)","surface-bright":"var(--pt-surface-bright)","on-background":"var(--pt-on-bg)","on-surface":"var(--pt-on-surface)","on-surface-variant":"var(--pt-on-surface-variant)","primary":"var(--pt-primary)","primary-container":"var(--pt-primary-container)","on-primary":"var(--pt-on-primary)","on-primary-fixed":"var(--pt-on-primary-fixed)","on-primary-container":"var(--pt-on-primary-container)","tertiary":"var(--pt-tertiary)","tertiary-container":"var(--pt-tertiary-container)","on-tertiary":"var(--pt-on-tertiary)","outline":"var(--pt-outline)","outline-variant":"var(--pt-outline-variant)"},fontFamily:{"headline-md":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"],"label-lg":["Inter"],"headline-lg":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"label-sm":["Inter"],"headline-sm":["Plus Jakarta Sans"],"body-md":["Inter"],"headline-xl":["Plus Jakarta Sans"],"body-sm":["Inter"],"body-lg":["Inter"]},fontSize:{"headline-md":["22px",{"lineHeight":"28px","letterSpacing":"-0.015em","fontWeight":"700"}],"title-md":["16px",{"lineHeight":"22px","fontWeight":"600"}],"label-lg":["13px",{"lineHeight":"18px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"38px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-xl-mobile":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"800"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.06em","fontWeight":"700"}],"headline-sm":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"headline-xl":["40px",{"lineHeight":"46px","letterSpacing":"-0.025em","fontWeight":"800"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}]}}}};
+</script>
+<script>(function(){var ID='G-T3M72SC18N',c=false;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};function load(){if(c)return;c=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);gtag('js',new Date());gtag('consent','update',{analytics_storage:'granted'});gtag('config',ID,{anonymize_ip:true});}window.__ga4Carrega=load;try{if(localStorage.getItem('consent')==='ok')load();}catch(e){}})();</script>
+<script>(function(){var EPS=['https://baixa.duckdns.org:8095/monitor/api/web-analytics/hit','https://pennerflix.duckdns.org:8095/monitor/api/web-analytics/hit','https://pennerserver2.tail69feb4.ts.net/monitor/api/web-analytics/hit'];function hit(t){var b=JSON.stringify({site:'noticias',type:t||'pageview',path:location.pathname||'/',ref:document.referrer||'',target:'',label:''});for(var i=0;i<EPS.length;i++){try{if(navigator.sendBeacon){navigator.sendBeacon(EPS[i],b);return;}fetch(EPS[i],{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:b,keepalive:true});return;}catch(e){}}}if(document.readyState==='complete')hit('pageview');else window.addEventListener('load',function(){hit('pageview');});})();</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"NewsArticle","headline":"OpenAI Quebra Barreira em Chips da Etched com Kernel à 97% do Limite e Nvidia Lança Nemotron 3.5 Decision","description":"Modelo da OpenAI otimizou kernel inédito para aceleradores Etched em 28 horas atingindo 97% de eficiência, enquanto Nvidia acelera decisões de agentes para milissegundos.","image":["https://noticias.pennertech.com.br/img/capa-etched-nvidia-nemotron-2026.jpg"],"datePublished":"2026-12-20T15:00:00-03:00","dateModified":"2026-12-20T19:00:00-03:00","author":{"@type":"Person","name":"Renato Penner","url":"https://loja.pennertech.com.br/sobre.html"},"publisher":{"@type":"Organization","name":"Penner Tech Notícias","logo":{"@type":"ImageObject","url":"https://noticias.pennertech.com.br/img/icon-256.png"}},"mainEntityOfPage":"https://noticias.pennertech.com.br/openai-kernel-chips-etched-e-nvidia-nemotron-decision-2026.html"}]</script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<header class="sticky top-0 z-50 w-full bg-surface-container/95 backdrop-blur-md border-b border-outline-variant">
+  <div class="w-full max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-6">
+      <a class="flex items-center gap-2.5 shrink-0 group" href="/"><img src="/img/icon-256.png" alt="Penner Tech Notícias" class="w-8 h-8 rounded-lg"/><span class="font-headline-md text-headline-md text-on-surface tracking-tight">Penner Tech <span class="text-primary">Notícias</span></span></a>
+      <nav aria-label="Ecossistema Penner Tech" class="hidden xl:flex items-center gap-5">
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/">Capa</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/ia-e-modelos.html">IA</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/ciberseguranca.html">Segurança</a>
+        <a class="font-label-lg text-label-lg text-primary border-b-2 border-primary pb-1 font-bold transition-colors" href="/hardware-e-chips.html">Hardware</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/redes-e-infra.html">Redes &amp; Infra</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/videos-penner-tech.html">Vídeos</a>
+      </nav>
+    </div>
+    <div class="flex items-center gap-3">
+      <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" aria-label="Alternar tema claro/escuro" class="p-2 rounded-lg border border-outline-variant bg-surface-container-high text-on-surface hover:text-primary transition-colors flex items-center gap-1.5 text-xs font-semibold"><span id="theme-toggle-icon" class="material-symbols-outlined text-[18px]">dark_mode</span><span id="theme-toggle-label" class="hidden md:inline">Escuro</span></button>
+      <a href="https://www.youtube.com/@renatopenner?sub_confirmation=1" target="_blank" rel="noopener" class="hidden sm:inline-flex px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-bold hover:opacity-90 transition-all">YouTube</a>
+    </div>
+  </div>
+</header>
+<main class="max-w-7xl mx-auto px-4 md:px-8 py-8 flex-1 w-full">
+  <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-sm text-on-surface-variant mb-6">
+    <a href="/" class="hover:text-primary">Início</a><span>›</span>
+    <a href="/hardware-e-chips.html" class="hover:text-primary">Hardware &amp; Chips</a><span>›</span>
+    <span class="text-primary">Aceleradores de IA</span>
+  </nav>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <article class="lg:col-span-8 space-y-6">
+      <header class="space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-surface-container border border-primary/30 text-primary font-label-sm text-label-sm">HARDWARE &amp; CHIPS</span>
+        <h1 class="font-headline-xl-mobile md:font-headline-xl text-on-surface leading-tight">OpenAI Quebra Barreira em Chips da Etched com Kernel à 97% do Limite e Nvidia Lança Nemotron 3.5 Decision</h1>
+        <p class="font-body-lg text-on-surface-variant">Modelo da OpenAI otimizou kernel inédito para aceleradores Etched em 28 horas atingindo 97% de eficiência, enquanto Nvidia acelera decisões de agentes para milissegundos.</p>
+        <div class="flex flex-wrap items-center gap-4 pt-2 text-body-sm text-on-surface-variant border-t border-outline-variant/60">
+          <span class="font-semibold text-on-surface">Por Renato Penner · Engenheiro da Computação</span>
+          <span>•</span><span>20 dez 2026 · Silício &amp; Performance</span><span>•</span><span>4 min de leitura</span>
+        </div>
+      </header>
+      <div class="aspect-video w-full rounded-xl overflow-hidden border border-outline-variant bg-surface-container-lowest">
+        <img class="w-full h-full object-cover" src="/img/capa-etched-nvidia-nemotron-2026.jpg" alt="Chips aceleradores de IA Etched e Nvidia"/>
+      </div>
+      <section class="rounded-xl bg-surface-container border border-primary/30 p-5 space-y-3">
+        <h2 class="font-headline-sm text-primary flex items-center gap-2"><span class="material-symbols-outlined text-[20px]">memory</span> Resumo Rápido (Pontos-Chave)</h2>
+        <ul class="space-y-2 text-body-md text-on-surface">
+          <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span><span>Modelos da OpenAI escreveram um kernel <em>Gated MLA</em> numericamente exato para o acelerador especializado da <strong>Etched</strong> — hardware que não estava nos dados de treino.</span></li>
+          <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span><span>Em apenas <strong>28 horas</strong>, o código gerado atingiu <strong>97% do limite teórico de desempenho</strong> (<em>roofline</em>), quebrando uma das maiores barreiras contra novos fabricantes de chips.</span></li>
+          <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span><span>Do outro lado da corrida, a <strong>Nvidia</strong> lançou o <em>Nemotron 3.5 Decision</em> focado em decisões em milissegundos para agentes e ferramentas abertas de controle de computador.</span></li>
+        </ul>
+      </section>
+      <div class="article-body">
+        <p>Uma das maiores vantagens históricas da Nvidia sempre foi o ecossistema CUDA: mesmo quando surgia um chip concorrente rápido no papel, faltavam engenheiros e anos de otimização de kernels para extrair performance real. Neste fim de semana de <strong>19–20 de dezembro de 2026</strong>, um marco técnico da OpenAI mostrou que essa barreira começou a rachar.</p>
+        <h2>97% do teto teórico em silício desconhecido em 28 horas</h2>
+        <p>A OpenAI revelou que seus modelos conseguiram programar e otimizar um kernel <em>Gated MLA</em> completo e numericamente preciso para a arquitetura de aceleradores da <strong>Etched</strong> — um hardware especializado que não fazia parte do conjunto de treinamento original do modelo.</p>
+        <p>Em apenas 28 horas de ciclos iterativos, a IA levou o código a <strong>97% do limite físico do chip</strong>. Na prática de engenharia de computação, isso significa que novos fabricantes de silício podem ganhar compiladores e kernels de alta eficiência em dias, e não mais em anos.</p>
+        <h2>A resposta da Nvidia: Nemotron 3.5 Decision e agentes</h2>
+        <p>Enquanto prepara a próxima geração de arquitetura Rubin, a <strong>Nvidia</strong> reforçou sua liderança no software para agentes lançando o <strong>Nemotron 3.5 Decision</strong>, projetado para roteamento e tomada de decisão em escala de milissegundos, além de avanços no <em>Nvidia Open Computer Agent (NOCA)</em>.</p>
+        <p>A disputa em 2027 deixa de ser apenas quem fabrica o silício mais denso e passa a ser quem combina menor latência de inferência com otimização automática de baixo nível. Veja mais análises em <a href="/hardware-e-chips.html" class="text-primary underline">Hardware &amp; Chips</a>.</p>
+      </div>
+    </article>
+    <aside class="lg:col-span-4 space-y-6">
+      <div class="bg-surface-container border border-outline-variant rounded-xl p-5 space-y-4">
+        <h2 class="font-headline-sm text-on-surface flex items-center gap-2 border-b border-outline-variant pb-3"><span class="material-symbols-outlined text-tertiary">trending_up</span> Mais Lidas Hoje</h2>
+        <ol class="divide-y divide-outline-variant/60">
+          <li class="py-3 first:pt-0 last:pb-0"><a class="flex items-start gap-3 group" href="/satya-nadella-alerta-ciberataques-ia-microsoft-pqc-2027.html"><span class="font-headline-md text-headline-md text-primary shrink-0 w-6">1</span><p class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Satya Nadella alerta para "nova física" dos ciberataques com IA</p></a></li>
+          <li class="py-3 first:pt-0 last:pb-0"><a class="flex items-start gap-3 group" href="/eua-rastreamento-chips-ia-localizacao-nvidia-2026.html"><span class="font-headline-md text-headline-md text-tertiary shrink-0 w-6">2</span><p class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">EUA propõem rastreamento de localização em chips de IA</p></a></li>
+          <li class="py-3 first:pt-0 last:pb-0"><a class="flex items-start gap-3 group" href="/escassez-memoria-hbm-2027-impacto-pcs-celulares.html"><span class="font-headline-md text-headline-md text-primary shrink-0 w-6">3</span><p class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Crise de memória HBM encarece notebooks, SSDs e celulares</p></a></li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="w-full bg-surface-container-lowest mt-14 border-t border-outline-variant/60">
+  <div class="max-w-7xl mx-auto px-4 md:px-8 py-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+    <div class="flex flex-col gap-1.5"><a class="font-headline-sm text-headline-sm text-on-surface font-bold flex items-center gap-2" href="/"><img src="/img/icon-256.png" alt="" class="w-6 h-6 rounded"/><span>Penner Tech Notícias</span></a><p class="font-body-sm text-body-sm text-on-surface-variant">Por Renato Penner · Engenheiro da Computação. Cobertura de TI, IA, Cibersegurança e Hardware.</p></div>
+  </div>
+</footer>
+<script>
+function syncThemeButton(){var isDark=document.documentElement.classList.contains('dark');var ic=document.getElementById('theme-toggle-icon');var lb=document.getElementById('theme-toggle-label');if(ic)ic.textContent=isDark?'light_mode':'dark_mode';if(lb)lb.textContent=isDark?'Claro':'Escuro';}
+function toggleTheme(){var isDark=document.documentElement.classList.toggle('dark');try{localStorage.setItem('pennertech_noticias_theme',isDark?'dark':'light');}catch(e){}syncThemeButton();}
+syncThemeButton();
+</script>
+</body></html>
